@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y \
     libicu-dev \
     unzip \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install -j$(nproc) pdo_pgsql pgsql gd intl zip opcache \
+    && docker-php-ext-install -j$(nproc) pdo_pgsql pgsql gd intl zip bcmath opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
