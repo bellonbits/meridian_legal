@@ -97,3 +97,27 @@ A production-quality corporate website for **Meridian Legal & Consulting**, buil
    - Point document root to `web/` (never the project root).
    - Serve over HTTPS with HTTP/2+, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy: strict-origin-when-cross-origin`.
    - Configure a cron job or supervisor worker for `php craft queue/listen`.
+
+---
+
+## Deploying to Vercel
+
+This repository includes `vercel.json` (using `vercel-php@0.7.3`) and `api/index.php` (routing Craft runtime storage to `/tmp/craft-storage` on Vercel's read-only filesystem).
+
+1. **Provision an external PostgreSQL database** (e.g., Neon, Supabase, or Vercel Postgres) and run migrations locally or from CI against it:
+   ```bash
+   php craft install/craft
+   php craft plugin/install ckeditor
+   php craft plugin/install element-api
+   php craft migrate/up --interactive=0
+   ```
+2. **Import the GitHub repository in Vercel** and configure these Environment Variables:
+   - `CRAFT_ENVIRONMENT=production`
+   - `CRAFT_DEV_MODE=false`
+   - `CRAFT_ALLOW_ADMIN_CHANGES=false`
+   - `CRAFT_DISALLOW_ROBOTS=false`
+   - `CRAFT_APP_ID` & `CRAFT_SECURITY_KEY`
+   - `CRAFT_DB_DRIVER=pgsql`, `CRAFT_DB_SERVER`, `CRAFT_DB_PORT=5432`, `CRAFT_DB_DATABASE`, `CRAFT_DB_USER`, `CRAFT_DB_PASSWORD`
+   - `PRIMARY_SITE_URL=https://your-domain.vercel.app`
+   - Optional: `GA4_MEASUREMENT_ID`, `GTM_CONTAINER_ID`, `GOOGLE_MAPS_API_KEY`
+3. **Note on Stateful Craft Features**: Vercel's filesystem is ephemeral/read-only outside `/tmp`, so for production Control Panel media uploads and background queue workers, pair Vercel with an S3/R2 Asset Volume or deploy the included `Dockerfile` on Railway, Render, or Fly.io.
