@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  9b2c6f55-4f72-427b-8bb5-d35dd7bc73c3:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6444406f-4238-478f-b46b-3374d3222b42 # Section Heading
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 52051f57-3542-45b9-b63d-63dc6d2a5588
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4d6d0c15-77ef-4d55-a3fa-4ce8f20eba6d # Introduction
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8ac890ec-8f8b-44ab-b4b4-129074d75014
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 64200e46-fd26-4782-8c9a-cb7e1ff11471 # Items
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c15001ec-d7ec-4d1e-839e-f1e35aae3169
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: e968e8c9-c93f-46a7-9220-6b17232e56fb
+        userCondition: null
+    thumbFieldKey: null
+handle: valuesGrid
+hasTitleField: false
+icon: null
+name: 'Values & Principles Grid'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

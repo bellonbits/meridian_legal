@@ -1,0 +1,94 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  92bd343e-15b9-4c85-9a9c-d7f6f6f29eab:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6444406f-4238-478f-b46b-3374d3222b42 # Section Heading
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 58ba4895-d67a-4726-82fe-192ef526dbc0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4d6d0c15-77ef-4d55-a3fa-4ce8f20eba6d # Introduction
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9884fba3-a219-448f-aae8-1337af1c7bae
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 06285685-9f63-420b-83e0-1bd51e27df1d # Body Content
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 18fce9e2-903a-43ac-9ea0-87c8af6cc1f4
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1c5bc38b-bf5e-4432-be51-6995b7d335b3 # Featured Image
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9995a945-c3c7-4ddb-b907-aff2faa1e1f1
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: c337356f-40ff-4cec-8a89-296514b2409d
+        userCondition: null
+    thumbFieldKey: null
+handle: twoColumnSection
+hasTitleField: false
+icon: null
+name: 'Two-Column Editorial'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

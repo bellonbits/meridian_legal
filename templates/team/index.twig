@@ -1,0 +1,68 @@
+{% extends "_layouts/base" %}
+
+{% set practiceFilter = craft.app.request.getParam('practice') %}
+{% set allPractices = craft.entries().section('practiceAreas').all() %}
+{% set teamQuery = craft.entries().section('teamMembers') %}
+{% if practiceFilter %}
+  {% set selectedPractice = craft.entries().section('practiceAreas').slug(practiceFilter).one() %}
+  {% if selectedPractice %}
+    {% set teamQuery = teamQuery.relatedTo(selectedPractice) %}
+  {% endif %}
+{% endif %}
+{% set members = teamQuery.all() %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="{{ siteUrl }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Our Team</li>
+      </ol>
+      {% if entry.heroEyebrow %}<span class="eyebrow">{{ entry.heroEyebrow }}</span>{% endif %}
+      <h1 class="page-header__title">{{ entry.heroHeading ?: entry.title }}</h1>
+      {% if entry.heroSubheading %}
+        <p class="page-header__sub">{{ entry.heroSubheading }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" role="navigation" aria-label="Filter team by practice area">
+          <a href="{{ url('team') }}" class="pill {{ not practiceFilter ? 'pill--active' : '' }}">All Professionals</a>
+          {% for pa in allPractices %}
+            <a href="{{ url('team', { practice: pa.slug }) }}" class="pill {{ practiceFilter == pa.slug ? 'pill--active' : '' }}">{{ pa.title }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="grid grid--3">
+        {% for member in members %}
+          {% set photo = member.profilePhoto.one() %}
+          <article class="team-card">
+            {% if photo %}
+              <div class="team-card__media">
+                <img src="{{ photo.url }}" alt="{{ photo.alt ?? member.title }}" width="{{ photo.width ?? 600 }}" height="{{ photo.height ?? 800 }}" loading="lazy">
+              </div>
+            {% endif %}
+            <div class="team-card__body">
+              <h2 class="team-card__name"><a href="{{ member.url }}">{{ member.title }}</a></h2>
+              <div class="team-card__role">{{ member.professionalTitle }}</div>
+              <p style="font-size: 0.92rem;">{{ member.introduction|slice(0, 140) }}…</p>
+              <div class="team-card__office">{{ member.officeLocation }}</div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% include '_partials/cta-band' with {
+    heading: entry.ctaHeading,
+    body: entry.ctaBody,
+    label: entry.ctaLabel,
+    url: entry.ctaUrl
+  } %}
+{% endblock %}

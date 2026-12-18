@@ -1,0 +1,53 @@
+{% extends "_layouts/base" %}
+{% import "_partials/icons" as icons %}
+
+{% set practices = craft.entries().section('practiceAreas').all() %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="{{ siteUrl }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Practice Areas</li>
+      </ol>
+      {% if entry.heroEyebrow %}<span class="eyebrow">{{ entry.heroEyebrow }}</span>{% endif %}
+      <h1 class="page-header__title">{{ entry.heroHeading ?: entry.title }}</h1>
+      {% if entry.heroSubheading %}
+        <p class="page-header__sub">{{ entry.heroSubheading }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      {% if entry.introduction %}
+        <p class="lead" style="max-width: 48rem; margin-bottom: 3rem;">{{ entry.introduction }}</p>
+      {% endif %}
+
+      <div class="grid grid--3">
+        {% for practice in practices %}
+          <article class="card">
+            <div class="card__icon">
+              {{ icons.practiceIcon(practice.practiceIcon.value ?? 'scale') }}
+            </div>
+            <h2 class="card__title">
+              <a href="{{ practice.url }}">{{ practice.title }}</a>
+            </h2>
+            <p>{{ practice.introduction }}</p>
+            <a href="{{ practice.url }}" class="card__link">
+              View capabilities <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% include '_partials/cta-band' with {
+    heading: entry.ctaHeading,
+    body: entry.ctaBody,
+    label: entry.ctaLabel,
+    url: entry.ctaUrl
+  } %}
+{% endblock %}

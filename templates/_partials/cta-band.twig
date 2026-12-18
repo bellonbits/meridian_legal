@@ -1,0 +1,18 @@
+{% if heading ?? null %}
+<section class="section section--deep-blue">
+  <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem;">
+    <div style="max-width: 42rem;">
+      <span class="eyebrow">Confidential Counsel</span>
+      <h2>{{ heading }}</h2>
+      {% if body ?? null %}
+        <p class="lead" style="margin-bottom: 0;">{{ body }}</p>
+      {% endif %}
+    </div>
+    {% if label ?? null %}
+      <div>
+        <a href="{{ url ?? '/contact#consultation' }}" class="btn btn--gold" data-track-cta="{{ label }}">{{ label }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,97 @@
+{% extends "_layouts/cp" %}
+
+{% set title = "Enquiry: " ~ enquiry.fullName %}
+
+{% set crumbs = [
+    { label: "Enquiries", url: cpUrl('meridian/enquiries') },
+] %}
+
+{% block content %}
+    <div class="readable">
+        <div class="meta">
+            <div class="data">
+                <h2 class="heading">Enquiry Details</h2>
+                <dl style="display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px;">
+                    <dt><strong>Type</strong></dt>
+                    <dd>{{ enquiry.enquiryType|capitalize }}</dd>
+
+                    <dt><strong>Status</strong></dt>
+                    <dd>{{ enquiry.status|capitalize }}</dd>
+
+                    <dt><strong>Full Name</strong></dt>
+                    <dd>{{ enquiry.fullName }}</dd>
+
+                    <dt><strong>Email</strong></dt>
+                    <dd><a href="mailto:{{ enquiry.email }}">{{ enquiry.email }}</a></dd>
+
+                    {% if enquiry.phone %}
+                        <dt><strong>Phone</strong></dt>
+                        <dd>{{ enquiry.phone }}</dd>
+                    {% endif %}
+
+                    {% if enquiry.company %}
+                        <dt><strong>Organisation</strong></dt>
+                        <dd>{{ enquiry.company }}</dd>
+                    {% endif %}
+
+                    {% if enquiry.practiceArea %}
+                        <dt><strong>Practice Area</strong></dt>
+                        <dd>{{ enquiry.practiceArea }}</dd>
+                    {% endif %}
+
+                    {% if enquiry.positionTitle %}
+                        <dt><strong>Position</strong></dt>
+                        <dd>{{ enquiry.positionTitle }}</dd>
+                    {% endif %}
+
+                    {% if enquiry.preferredOffice %}
+                        <dt><strong>Preferred Office</strong></dt>
+                        <dd>{{ enquiry.preferredOffice }}</dd>
+                    {% endif %}
+
+                    {% if enquiry.preferredDate %}
+                        <dt><strong>Preferred Date</strong></dt>
+                        <dd>{{ enquiry.preferredDate }}</dd>
+                    {% endif %}
+
+                    {% if enquiry.subject %}
+                        <dt><strong>Subject</strong></dt>
+                        <dd>{{ enquiry.subject }}</dd>
+                    {% endif %}
+
+                    <dt><strong>Received</strong></dt>
+                    <dd>{{ enquiry.dateCreated|date('Y-m-d H:i:s') }}</dd>
+                </dl>
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>Message</h3>
+        <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 16px; white-space: pre-wrap;">{{ enquiry.message }}</div>
+
+        <hr>
+
+        <div class="flex" style="gap: 12px; align-items: center;">
+            <form method="post" action="{{ actionUrl('meridian/cp-enquiries/update-status') }}">
+                {{ csrfInput() }}
+                <input type="hidden" name="id" value="{{ enquiry.id }}">
+                <label for="status-select">Update Status:</label>
+                <div class="select">
+                    <select id="status-select" name="status">
+                        <option value="new" {{ enquiry.status == 'new' ? 'selected' : '' }}>New</option>
+                        <option value="reviewed" {{ enquiry.status == 'reviewed' ? 'selected' : '' }}>Reviewed</option>
+                        <option value="archived" {{ enquiry.status == 'archived' ? 'selected' : '' }}>Archived</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn submit">Save Status</button>
+            </form>
+
+            <form method="post" action="{{ actionUrl('meridian/cp-enquiries/delete') }}" onsubmit="return confirm('Delete this enquiry permanently?');">
+                {{ csrfInput() }}
+                <input type="hidden" name="id" value="{{ enquiry.id }}">
+                <button type="submit" class="btn caution">Delete Enquiry</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

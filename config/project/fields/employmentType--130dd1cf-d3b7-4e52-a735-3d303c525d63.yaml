@@ -1,0 +1,40 @@
+columnSuffix: null
+handle: employmentType
+instructions: null
+name: 'Employment Type'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Full-time
+        -
+          - value
+          - Full-time
+        -
+          - default
+          - true
+    -
+      __assoc__:
+        -
+          - label
+          - Part-time
+        -
+          - value
+          - Part-time
+    -
+      __assoc__:
+        -
+          - label
+          - 'Senior Counsel / Fixed-term'
+        -
+          - value
+          - 'Counsel / Fixed-term'
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

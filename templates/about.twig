@@ -1,0 +1,68 @@
+{% extends "_layouts/base" %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="{{ siteUrl }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">About Us</li>
+      </ol>
+      {% if entry.heroEyebrow %}<span class="eyebrow">{{ entry.heroEyebrow }}</span>{% endif %}
+      <h1 class="page-header__title">{{ entry.heroHeading ?: entry.title }}</h1>
+      {% if entry.heroSubheading %}
+        <p class="page-header__sub">{{ entry.heroSubheading }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if entry.introduction %}
+    <section class="section">
+      <div class="container container--narrow">
+        <p class="lead" style="font-size: 1.35rem; margin-bottom: 0;">{{ entry.introduction }}</p>
+      </div>
+    </section>
+  {% endif %}
+
+  {% include '_partials/page-builder' with { blocks: entry.pageBuilder.all() } %}
+
+  {# Leadership Snapshot #}
+  {% set leadership = craft.entries().section('teamMembers').featuredOnHome(true).limit(4).all() %}
+  {% if leadership|length %}
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="eyebrow">Partnership</span>
+            <h2>Executive Leadership</h2>
+          </div>
+          <a href="{{ url('team') }}" class="btn btn--outline">Full Directory</a>
+        </div>
+        <div class="grid grid--4">
+          {% for member in leadership %}
+            {% set photo = member.profilePhoto.one() %}
+            <article class="team-card">
+              {% if photo %}
+                <div class="team-card__media">
+                  <img src="{{ photo.url }}" alt="{{ photo.alt ?? member.title }}" width="{{ photo.width ?? 600 }}" height="{{ photo.height ?? 800 }}" loading="lazy">
+                </div>
+              {% endif %}
+              <div class="team-card__body">
+                <h3 class="team-card__name"><a href="{{ member.url }}">{{ member.title }}</a></h3>
+                <div class="team-card__role">{{ member.professionalTitle }}</div>
+                <div class="team-card__office">{{ member.officeLocation }}</div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {% include '_partials/cta-band' with {
+    heading: entry.ctaHeading,
+    body: entry.ctaBody,
+    label: entry.ctaLabel,
+    url: entry.ctaUrl
+  } %}
+{% endblock %}

@@ -1,0 +1,30 @@
+columnSuffix: null
+handle: areasOfExpertise
+instructions: null
+name: 'Areas of Expertise'
+searchable: false
+settings:
+  addRowLabel: 'Add Expertise'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Expertise
+            -
+              - handle
+              - area
+            -
+              - type
+              - singleline
+  maxRows: null
+  minRows: null
+  staticRows: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table
+warning: null

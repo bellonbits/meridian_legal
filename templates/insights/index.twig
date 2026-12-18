@@ -1,0 +1,130 @@
+{% extends "_layouts/base" %}
+
+{% set searchQuery = craft.app.request.getParam('q')|trim %}
+{% set categorySlug = category.slug ?? craft.app.request.getParam('category') %}
+{% set categories = craft.categories().group('insightCategories').all() %}
+
+{% set articleQuery = craft.entries().section('insights').orderBy('postDate desc').limit(4) %}
+{% if categorySlug %}
+  {% set activeCategory = category ?? craft.categories().group('insightCategories').slug(categorySlug).one() %}
+  {% if activeCategory %}
+    {% set articleQuery = articleQuery.relatedTo(activeCategory) %}
+  {% endif %}
+{% endif %}
+{% if searchQuery %}
+  {% set articleQuery = articleQuery.search(searchQuery) %}
+{% endif %}
+
+{% paginate articleQuery as pageInfo, articles %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="{{ siteUrl }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        {% if activeCategory ?? null %}
+          <li><a href="{{ url('insights') }}">Insights</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{{ activeCategory.title }}</li>
+        {% else %}
+          <li aria-current="page">Insights</li>
+        {% endif %}
+      </ol>
+      <span class="eyebrow">{{ entry.heroEyebrow ?? 'Editorial & Publications' }}</span>
+      <h1 class="page-header__title">{{ activeCategory.title ?? (entry.heroHeading ?: 'Insights & Publications') }}</h1>
+      {% if entry.heroSubheading ?? null %}
+        <p class="page-header__sub">{{ entry.heroSubheading }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" role="navigation" aria-label="Filter insights by category">
+          <a href="{{ url('insights') }}" class="pill {{ not (activeCategory ?? null) ? 'pill--active' : '' }}">All</a>
+          {% for cat in categories %}
+            <a href="{{ cat.url }}" class="pill {{ (activeCategory.id ?? 0) == cat.id ? 'pill--active' : '' }}">{{ cat.title }}</a>
+          {% endfor %}
+        </div>
+
+        <form method="get" action="{{ url('insights') }}" role="search" style="display: flex; gap: 0.5rem; align-items: center;">
+          <label for="insights-search" class="visually-hidden">Search insights</label>
+          <input
+            class="form-control"
+            type="search"
+            id="insights-search"
+            name="q"
+            value="{{ searchQuery }}"
+            placeholder="Search publications…"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            style="min-width: 15rem;"
+          >
+          <button type="submit" class="btn btn--primary">Search</button>
+        </form>
+      </div>
+
+      {% if articles|length %}
+        <div class="grid grid--2">
+          {% for article in articles %}
+            {% set img = article.featuredImage.one() %}
+            {% set cat = article.insightCategory.one() %}
+            {% set author = article.authorProfile.one() %}
+            <article class="article-card">
+              {% if img %}
+                <div class="article-card__media">
+                  <img src="{{ img.url }}" alt="{{ img.alt ?? article.title }}" width="{{ img.width ?? 800 }}" height="{{ img.height ?? 450 }}" loading="lazy">
+                </div>
+              {% endif %}
+              <div class="article-card__body">
+                <div class="article-meta">
+                  {% if cat %}<span>{{ cat.title }}</span>{% endif %}
+                  <span>{{ article.postDate|date('M j, Y') }}</span>
+                  <span>{{ article.bodyContent|readingTime }} min read</span>
+                </div>
+                <h2 class="article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+                <p>{{ article.summary }}</p>
+                {% if author %}
+                  <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-ivory-dark); font-size: 0.85rem;">
+                    By <a href="{{ author.url }}">{{ author.title }}</a>
+                  </div>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        {% if pageInfo.totalPages > 1 %}
+          <nav aria-label="Pagination">
+            <ul class="pagination">
+              {% if pageInfo.prevUrl %}
+                <li><a href="{{ pageInfo.prevUrl }}" rel="prev">&larr; Previous</a></li>
+              {% endif %}
+              {% for page, pageUrl in pageInfo.getRangeUrls(1, pageInfo.totalPages) %}
+                <li>
+                  {% if page == pageInfo.currentPage %}
+                    <span class="is-current" aria-current="page">{{ page }}</span>
+                  {% else %}
+                    <a href="{{ pageUrl }}">{{ page }}</a>
+                  {% endif %}
+                </li>
+              {% endfor %}
+              {% if pageInfo.nextUrl %}
+                <li><a href="{{ pageInfo.nextUrl }}" rel="next">Next &rarr;</a></li>
+              {% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="card" style="text-align: center; padding: 3rem;">
+          <h2>No matching publications found</h2>
+          <p>Try clearing your search filter or browsing all insight categories.</p>
+          <div><a href="{{ url('insights') }}" class="btn btn--outline">View All Insights</a></div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

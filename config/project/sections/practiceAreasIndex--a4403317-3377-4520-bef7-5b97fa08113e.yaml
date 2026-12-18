@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: a8839545-ca7c-466b-baca-ddfef78217c4 # Practice Areas Landing
+handle: practiceAreasIndex
+maxAuthors: 1
+minAuthors: 1
+name: 'Practice Areas Page'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  59322362-5248-4a4f-b290-841b5897082f: # Meridian Legal & Consulting
+    enabledByDefault: true
+    hasUrls: true
+    template: practice-areas/index
+    uriFormat: practice-areas
+type: single

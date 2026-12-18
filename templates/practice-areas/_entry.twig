@@ -1,0 +1,126 @@
+{% extends "_layouts/base" %}
+
+{% set relatedTeam = entry.relatedProfessionals.all() %}
+{% set relatedInsights = craft.entries().section('insights').relatedTo(entry).orderBy('postDate desc').limit(3).all() %}
+{% set heroImg = entry.featuredImage.one() %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="{{ siteUrl }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="{{ url('practice-areas') }}">Practice Areas</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ entry.title }}</li>
+      </ol>
+      <span class="eyebrow">Practice Area</span>
+      <h1 class="page-header__title">{{ entry.title }}</h1>
+      {% if entry.introduction %}
+        <p class="page-header__sub">{{ entry.introduction }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="split" style="align-items: start;">
+        <div class="prose">
+          <h2>Overview</h2>
+          {{ entry.bodyContent }}
+
+          {% if entry.keyServices|length %}
+            <h2 style="margin-top: 2.5rem;">Core Capabilities</h2>
+            <div class="grid" style="gap: 1rem; margin-top: 1.25rem;">
+              {% for row in entry.keyServices %}
+                <div class="card" style="padding: 1.35rem;">
+                  <h3 style="font-size: 1.25rem; margin-bottom: 0.4rem;">{{ row.service }}</h3>
+                  <p style="margin-bottom: 0; font-size: 0.95rem;">{{ row.detail }}</p>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <aside style="display: grid; gap: 2rem;">
+          {% if heroImg %}
+            <div class="split__media">
+              <img
+                src="{{ heroImg.url }}"
+                alt="{{ heroImg.alt ?? entry.title }}"
+                width="{{ heroImg.width ?? 1200 }}"
+                height="{{ heroImg.height ?? 800 }}"
+                fetchpriority="high"
+              >
+            </div>
+          {% endif %}
+
+          <div class="card section--ivory" style="background: var(--color-ivory);">
+            <span class="eyebrow">Mandate Enquiry</span>
+            <h3 style="margin-bottom: 0.75rem;">Speak with our {{ entry.title }} team</h3>
+            <p style="font-size: 0.95rem;">Arrange a confidential discussion with a partner specialising in {{ entry.title }}.</p>
+            <a href="{{ url('contact') }}#consultation" class="btn btn--primary" data-track-cta="Practice Consultation - {{ entry.title }}">Request Consultation</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {% if relatedTeam|length %}
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="eyebrow">Specialists</span>
+            <h2>Key Professionals</h2>
+          </div>
+        </div>
+        <div class="grid grid--4">
+          {% for member in relatedTeam %}
+            {% set photo = member.profilePhoto.one() %}
+            <article class="team-card">
+              {% if photo %}
+                <div class="team-card__media">
+                  <img src="{{ photo.url }}" alt="{{ photo.alt ?? member.title }}" width="{{ photo.width ?? 600 }}" height="{{ photo.height ?? 800 }}" loading="lazy">
+                </div>
+              {% endif %}
+              <div class="team-card__body">
+                <h3 class="team-card__name"><a href="{{ member.url }}">{{ member.title }}</a></h3>
+                <div class="team-card__role">{{ member.professionalTitle }}</div>
+                <div class="team-card__office">{{ member.officeLocation }}</div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if relatedInsights|length %}
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="eyebrow">Related Publications</span>
+            <h2>Insights in {{ entry.title }}</h2>
+          </div>
+          <a href="{{ url('insights') }}" class="btn btn--outline">All Insights</a>
+        </div>
+        <div class="grid grid--3">
+          {% for article in relatedInsights %}
+            <article class="article-card">
+              <div class="article-card__body">
+                <div class="article-meta">
+                  <span>{{ article.postDate|date('M j, Y') }}</span>
+                  <span>{{ article.bodyContent|readingTime }} min read</span>
+                </div>
+                <h3 class="article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+                <p style="margin-bottom: 0;">{{ article.summary }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: a701f370-a29d-4c20-ac6b-62d0ebb5e29c # Privacy & Cookie Policy
+handle: privacyPolicy
+maxAuthors: 1
+minAuthors: 1
+name: 'Privacy Policy'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  59322362-5248-4a4f-b290-841b5897082f: # Meridian Legal & Consulting
+    enabledByDefault: true
+    hasUrls: true
+    template: privacy-policy
+    uriFormat: privacy-policy
+type: single

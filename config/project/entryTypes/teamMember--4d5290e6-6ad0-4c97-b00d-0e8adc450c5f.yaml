@@ -1,0 +1,372 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  46a1ba53-0ebb-4dea-85cc-70229d55373f:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: c4ebec18-f8af-4d63-a73b-1244f06af70b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ec979257-3db6-448f-b4fa-e844f3566cfb # Professional Title
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7db4ae91-b9ec-432a-aa59-8699e377560f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3a8b85b0-a416-400b-8e1f-89c99cc91ce7 # Profile Photograph
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 174c28db-1db3-42fc-9cab-94a778a53839
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 93b7356c-c885-4eaf-a6bc-dc23a0e0fd06 # Primary Office
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 97ea5b00-c139-478a-a2ba-11a3eddb8d90
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4d6d0c15-77ef-4d55-a3fa-4ce8f20eba6d # Introduction
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 26465239-7bae-4d42-bf62-22c9b1630717
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 06285685-9f63-420b-83e0-1bd51e27df1d # Body Content
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7778e2e5-cd3f-4771-bd37-7489d5b6769a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b7b24a67-0a49-4b0e-9af0-1d1b5806d190 # Qualifications & Admissions
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 059549e5-7bd3-48f9-ad89-ef85529f2c3b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8cbc8822-10f4-4180-8662-a734ffe48f48 # Areas of Expertise
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7937da71-026b-4ea7-9894-5d88ed2429d6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 479fce86-9c5e-4db2-828a-41e86ef8c4c0 # Professional Experience
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d0ca48a4-1e1d-4254-aae7-fdd18b3c0b50
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 12b5002c-fc25-497b-9c76-492ca44cb6c7 # Feature on Homepage
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 37ca2feb-3c7c-43f7-97ef-ce2f8c1a8115
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6cf22c3c-43f4-4cae-827a-010a53d131a8 # Practice Areas
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 08e122eb-f4d7-4d63-81ac-b200df7b5996
+            userCondition: null
+            warning: null
+            width: 100
+        name: Profile
+        uid: 5171a36a-56ed-4601-93cb-db28f0641703
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b040e4c7-2574-4440-9ffb-d2e30703493a # Email Address
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: cee1f0fa-8aa1-4aec-9314-31e804257dd9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4bfab0ce-c876-4689-a92d-4bd54645bfb7 # Direct Telephone
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 66cf519f-9820-4380-b753-ec529083edcd
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c8d3724d-9e95-491f-8919-a0d36765b9cc # LinkedIn Profile URL
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1d8ddc3c-13cc-4e70-93a4-20f5ccf5571b
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Contact & Links'
+        uid: 3a297e6c-b6f3-4b22-9c43-a365fd492edd
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4f66bcea-24c2-45cb-a182-ad90c0ed654d # SEO Title
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4dc432a1-cfe7-4d25-90cf-5c151f643bcb
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9f3b7f4d-19a3-4eac-a7fa-00a5864ddbb9 # SEO Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 664727a5-62e1-482e-9969-f31523af01ee
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b3df7ba3-1c8e-4093-b6b1-cd7e1ca38043 # SEO / Social Share Image
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 68d9fb16-b6ac-41cd-bc6b-02981b4beba7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 38364526-f3b5-488f-b3c8-1b0483550984 # Discourage Search Indexing (noindex)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4a97fa36-3418-4645-81c0-c0e5cdbec746
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 107554af-2d3b-4f8f-b50b-8063b44e825f # Canonical URL Override
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8e242d6b-3716-4cc8-b0cc-e484d20aaf9d
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: bbcb83ce-d305-4f17-b9df-c7dd65a2cbd6
+        userCondition: null
+    thumbFieldKey: null
+handle: teamMember
+hasTitleField: true
+icon: null
+name: 'Team Member'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

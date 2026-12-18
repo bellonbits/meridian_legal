@@ -1,0 +1,80 @@
+{% extends "_layouts/base" %}
+
+{% set dept = entry.department.one() %}
+
+{% block headExtra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": {{ entry.title|json_encode|raw }},
+  "description": {{ (entry.summary ?? '')|json_encode|raw }},
+  "employmentType": {{ (entry.employmentType.value ?? 'FULL_TIME')|json_encode|raw }},
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": "Meridian Legal & Consulting"
+  },
+  "jobLocation": {
+    "@type": "Place",
+    "address": {{ (entry.jobLocation ?? 'London')|json_encode|raw }}
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container container--narrow">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="{{ siteUrl }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="{{ url('careers') }}">Careers</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ entry.title }}</li>
+      </ol>
+      <div class="article-meta" style="color: var(--color-gold); margin-bottom: 0.75rem;">
+        {% if dept %}<span>{{ dept.title }}</span>{% endif %}
+        <span>{{ entry.jobLocation }}</span>
+        <span>{{ entry.employmentType.label ?? entry.employmentType }}</span>
+      </div>
+      <h1 class="page-header__title">{{ entry.title }}</h1>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container container--narrow">
+      {% if entry.summary %}
+        <p class="lead">{{ entry.summary }}</p>
+      {% endif %}
+
+      <div class="prose">
+        <h2>Role Overview</h2>
+        {{ entry.bodyContent }}
+
+        {% if entry.responsibilities %}
+          <h2>Key Responsibilities</h2>
+          {{ entry.responsibilities }}
+        {% endif %}
+
+        {% if entry.requirements %}
+          <h2>Candidate Requirements</h2>
+          {{ entry.requirements }}
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory" id="apply">
+    <div class="container container--narrow">
+      <span class="eyebrow">Application</span>
+      <h2>Submit an Application Enquiry</h2>
+      <p class="lead" style="margin-bottom: 2rem;">Interested candidates are invited to submit their details below. Our Talent &amp; Recruitment team will respond in confidence.</p>
+
+      {% include '_partials/enquiry-form' with {
+        enquiryType: 'career',
+        formId: 'career-application',
+        positionTitle: entry.title
+      } %}
+    </div>
+  </section>
+{% endblock %}

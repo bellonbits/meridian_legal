@@ -1,0 +1,90 @@
+{% for block in blocks %}
+  {% if block.type.handle == 'richTextSection' %}
+    <section class="section">
+      <div class="container container--narrow">
+        {% if block.sectionHeading %}<h2>{{ block.sectionHeading }}</h2>{% endif %}
+        <div class="prose">{{ block.bodyContent }}</div>
+      </div>
+    </section>
+
+  {% elseif block.type.handle == 'twoColumnSection' %}
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div>
+            {% if block.sectionHeading %}<h2>{{ block.sectionHeading }}</h2>{% endif %}
+            {% if block.introduction %}<p class="lead">{{ block.introduction }}</p>{% endif %}
+            <div class="prose">{{ block.bodyContent }}</div>
+          </div>
+          {% set img = block.featuredImage.one() %}
+          {% if img %}
+            <div class="split__media">
+              <img src="{{ img.url }}" alt="{{ img.alt ?? img.title }}" width="{{ img.width ?? 1200 }}" height="{{ img.height ?? 800 }}" loading="lazy">
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+  {% elseif block.type.handle == 'statsBand' %}
+    <section class="section section--navy">
+      <div class="container">
+        {% if block.sectionHeading %}
+          <h2 style="text-align: center; margin-bottom: 3rem;">{{ block.sectionHeading }}</h2>
+        {% endif %}
+        <div class="stats-grid">
+          {% for row in block.statsTable %}
+            <div>
+              <div class="stat-item__value">{{ row.metric }}</div>
+              <div class="stat-item__label">{{ row.label }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+  {% elseif block.type.handle == 'valuesGrid' %}
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="eyebrow">Principles</span>
+            {% if block.sectionHeading %}<h2>{{ block.sectionHeading }}</h2>{% endif %}
+            {% if block.introduction %}<p class="lead">{{ block.introduction }}</p>{% endif %}
+          </div>
+        </div>
+        <div class="grid grid--2">
+          {% for row in block.itemsTable %}
+            <div class="card">
+              <h3>{{ row.heading }}</h3>
+              <p style="margin-bottom: 0;">{{ row.description }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+  {% elseif block.type.handle == 'timelineSection' %}
+    <section class="section">
+      <div class="container container--narrow">
+        {% if block.sectionHeading %}<h2 style="margin-bottom: 2.5rem;">{{ block.sectionHeading }}</h2>{% endif %}
+        <ol class="timeline">
+          {% for row in block.itemsTable %}
+            <li class="timeline__item">
+              <div class="timeline__year">{{ row.heading }}</div>
+              <p style="margin-bottom: 0;">{{ row.description }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+  {% elseif block.type.handle == 'calloutBanner' %}
+    {% include '_partials/cta-band' with {
+      heading: block.ctaHeading,
+      body: block.ctaBody,
+      label: block.ctaLabel,
+      url: block.ctaUrl
+    } %}
+  {% endif %}
+{% endfor %}

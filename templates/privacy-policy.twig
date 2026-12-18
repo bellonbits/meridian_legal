@@ -1,0 +1,24 @@
+{% extends "_layouts/base" %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container container--narrow">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="{{ siteUrl }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ entry.title }}</li>
+      </ol>
+      {% if entry.heroEyebrow %}<span class="eyebrow">{{ entry.heroEyebrow }}</span>{% endif %}
+      <h1 class="page-header__title">{{ entry.heroHeading ?: entry.title }}</h1>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container container--narrow">
+      {% if entry.introduction %}
+        <p class="lead">{{ entry.introduction }}</p>
+      {% endif %}
+      <div class="prose">{{ entry.bodyContent }}</div>
+    </div>
+  </section>
+{% endblock %}

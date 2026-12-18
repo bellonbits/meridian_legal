@@ -1,0 +1,194 @@
+{% set gtmId = gtmContainerId() %}
+{% set ga4Id = ga4MeasurementId() %}
+{% set firmName = siteSettings.firmName ?? 'Meridian Legal & Consulting' %}
+{% set metaTitle = (entry.seoTitle ?? null) ?: (entry.title ?? siteSettings.seoTitle ?? firmName) %}
+{% if entry is defined and entry.section.handle != 'home' and not (entry.seoTitle ?? null) %}
+  {% set metaTitle = metaTitle ~ ' | ' ~ firmName %}
+{% endif %}
+{% set metaDescription = (entry.seoDescription ?? null) ?: (entry.summary ?? entry.introduction ?? siteSettings.seoDescription ?? '') %}
+{% set seoAsset = (entry.seoImage.one() ?? null) ?: (entry.featuredImage.one() ?? null) ?: (siteSettings.seoImage.one() ?? null) %}
+{% set canonical = (entry.canonicalUrl ?? null) ?: craft.app.request.absoluteUrl %}
+{% set noIndex = (entry.seoNoIndex ?? false) or craft.app.config.general.disallowRobots %}
+<!DOCTYPE html>
+<html lang="{{ craft.app.language|slice(0, 2) }}"
+      data-gtm-id="{{ gtmId }}"
+      data-ga4-id="{{ ga4Id }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ metaTitle }}</title>
+  <meta name="description" content="{{ metaDescription }}">
+  <link rel="canonical" href="{{ canonical }}">
+  {% if noIndex %}
+    <meta name="robots" content="noindex, nofollow">
+  {% endif %}
+
+  {# Open Graph & Twitter Metadata #}
+  <meta property="og:type" content="{{ ogType ?? 'website' }}">
+  <meta property="og:site_name" content="{{ firmName }}">
+  <meta property="og:title" content="{{ metaTitle }}">
+  <meta property="og:description" content="{{ metaDescription }}">
+  <meta property="og:url" content="{{ canonical }}">
+  {% if seoAsset %}
+    <meta property="og:image" content="{{ seoAsset.url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ seoAsset.url }}">
+  {% else %}
+    <meta name="twitter:card" content="summary">
+  {% endif %}
+  <meta name="twitter:title" content="{{ metaTitle }}">
+  <meta name="twitter:description" content="{{ metaDescription }}">
+
+  {# Fonts & Styles #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url('assets/css/main.css') }}">
+
+  {# Alpine.js & Application Script (Deferred) #}
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <script defer src="{{ url('assets/js/app.js') }}"></script>
+
+  {# Organization JSON-LD Structured Data #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    "name": {{ firmName|json_encode|raw }},
+    "url": {{ siteUrl|json_encode|raw }},
+    "description": {{ (siteSettings.firmTagline ?? metaDescription)|json_encode|raw }},
+    "email": {{ (contactInfo.primaryEmail ?? 'enquiries@meridianlegal.example')|json_encode|raw }},
+    "telephone": {{ (contactInfo.primaryPhone ?? '+44 20 7946 0100')|json_encode|raw }}
+  }
+  </script>
+  {% block headExtra %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="{{ siteUrl }}">
+        <span class="site-logo__mark" aria-hidden="true">M</span>
+        <span class="site-logo__text">
+          <span class="site-logo__name">Meridian</span>
+          <span class="site-logo__sub">Legal &amp; Consulting</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          {% set currentPath = '/' ~ craft.app.request.pathInfo %}
+          {% for item in navigation.primaryNav.all() %}
+            {% set itemUrl = item.navUrl %}
+            {% set isCurrent = (currentPath == itemUrl) or (itemUrl != '/' and currentPath starts with itemUrl) %}
+            <li>
+              <a
+                href="{{ itemUrl }}"
+                {% if isCurrent %}aria-current="page"{% endif %}
+                {% if item.openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >{{ item.navLabel }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="site-logo__name" style="color: #FFFFFF; margin-bottom: 0.75rem;">{{ firmName }}</div>
+          <p style="font-size: 0.92rem; max-width: 22rem;">{{ siteSettings.firmTagline }}</p>
+          <p style="font-size: 0.88rem; margin-top: 1rem;">
+            <a href="mailto:{{ contactInfo.primaryEmail }}" style="color: var(--color-gold);">{{ contactInfo.primaryEmail }}</a><br>
+            <span>{{ contactInfo.primaryPhone }}</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-list">
+            {% for item in navigation.footerLinks.all() %}
+              <li>
+                <a href="{{ item.navUrl }}" {% if item.openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                  {{ item.navLabel }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Practice Areas</div>
+          <ul class="footer-list">
+            {% for practice in craft.entries().section('practiceAreas').limit(6).all() %}
+              <li><a href="{{ practice.url }}">{{ practice.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Global Offices</div>
+          <ul class="footer-list">
+            {% for office in contactInfo.offices.all() %}
+              <li>{{ office.officeCity }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>{{ siteSettings.copyrightText ?? '© ' ~ now|date('Y') ~ ' Meridian Legal & Consulting LLP.' }}</span>
+        <div style="display: flex; gap: 1.25rem; align-items: center;">
+          <button type="button" id="cookie-settings-trigger" style="background: none; border: 0; color: var(--color-gold); font: inherit; cursor: pointer; padding: 0; text-decoration: underline;">
+            Cookie Preferences
+          </button>
+          <a href="{{ url('sitemap.xml') }}" style="color: rgba(255,255,255,0.72);">XML Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  {# Privacy-Compliant Cookie Consent Banner #}
+  <aside
+    id="cookie-consent-banner"
+    class="cookie-banner"
+    role="region"
+    aria-label="Cookie Consent"
+    hidden
+  >
+    <div class="cookie-banner__inner">
+      <div class="cookie-banner__copy">
+        <strong style="color: var(--color-gold); display: block; margin-bottom: 0.25rem;">Privacy &amp; Cookie Preferences</strong>
+        {{ siteSettings.cookieBannerText }}
+        <a href="{{ url('privacy-policy') }}">Read our Privacy &amp; Cookie Policy</a>.
+      </div>
+      <div class="cookie-banner__actions">
+        <button type="button" id="cookie-reject" class="btn btn--outline-light">Essential Only</button>
+        <button type="button" id="cookie-accept" class="btn btn--gold">Accept Analytics</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

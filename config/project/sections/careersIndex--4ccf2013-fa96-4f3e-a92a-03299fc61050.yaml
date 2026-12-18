@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: cb7218e2-dbb8-44f6-9038-5e70e10c2697 # Careers Landing
+handle: careersIndex
+maxAuthors: 1
+minAuthors: 1
+name: 'Careers Page'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  59322362-5248-4a4f-b290-841b5897082f: # Meridian Legal & Consulting
+    enabledByDefault: true
+    hasUrls: true
+    template: careers/index
+    uriFormat: careers
+type: single

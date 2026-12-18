@@ -1,0 +1,14 @@
+{% extends "_layouts/base" %}
+{% set metaTitle = 'Service Unavailable | Meridian Legal & Consulting' %}
+{% set noIndex = true %}
+
+{% block content %}
+  <section class="section" style="padding-block: 7rem;">
+    <div class="container container--narrow" style="text-align: center;">
+      <span class="eyebrow">Error 500</span>
+      <h1>We Encountered an Unexpected Issue</h1>
+      <p class="lead" style="margin-bottom: 2rem;">Our technical team has been notified. Please try again shortly or contact our switchboard directly.</p>
+      <a href="{{ siteUrl }}" class="btn btn--primary">Return Home</a>
+    </div>
+  </section>
+{% endblock %}

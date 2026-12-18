@@ -1,0 +1,327 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  7c2a362a-1b7a-496b-8f51-494fd4e61e62:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: e3c8f8f3-4beb-4bb6-a5b2-065e3040d7ed
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bde943d0-8fc7-4c65-9a73-ce622056e8ff # Hero Eyebrow
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3d93d700-887d-4eab-9b5c-90e64e146b1e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 519950ac-ac1e-4663-8788-dd2146ce8b24 # Hero Heading
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7cf1ab88-844f-483c-bbb5-4bbbb689ac03
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 87e51ee7-2ec3-4086-bc9c-565c43ba2b4c # Hero Subheading
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 29a4b254-660d-4456-b980-ba581f11aa27
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8bf7598d-3272-4f66-9788-2dd3dea3a9c9 # Hero Image
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 270bab71-f3c6-4065-99cf-00c3bef081e1
+            userCondition: null
+            warning: null
+            width: 100
+        name: Hero
+        uid: c9c63ff1-e88c-4837-af7e-ffba03f80cba
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4d6d0c15-77ef-4d55-a3fa-4ce8f20eba6d # Introduction
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 26b002a8-cee7-40fb-861f-a98611579379
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 90055aa7-8d85-4f50-a8a0-8c0d92545a06 # Page Sections
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 017dc93d-3093-48c3-8dc3-d49b98100007
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Editorial Sections'
+        uid: 1d051189-e90b-4a09-b765-d0e5d48c37cc
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: cb273d9a-d9a8-4b3d-812d-5d93986eec35 # CTA Heading
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 78a44af0-c7c7-4c85-8648-c069b1679062
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 34cb0d0c-9c44-40de-93ca-3f292927b679 # CTA Body
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ab230432-9d89-418e-838e-8b6eba7855cd
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ca95c19f-0984-48e3-9a13-fb20270fa0df # CTA Button Label
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b42223fa-445f-4f94-8ab3-3ec55e52c4d7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a6743e19-1661-40bf-b7b8-355748f504ae # CTA Button URL
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0a27b181-5fb6-4ba4-9a84-215404e5aa46
+            userCondition: null
+            warning: null
+            width: 100
+        name: CTA
+        uid: de1964a6-395f-4ab2-b196-df94141e0874
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4f66bcea-24c2-45cb-a182-ad90c0ed654d # SEO Title
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f9dc8862-d2a3-4116-9f05-832d5c03ac81
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9f3b7f4d-19a3-4eac-a7fa-00a5864ddbb9 # SEO Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5b9fd334-fadf-4c80-a02b-15638f0ebd85
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b3df7ba3-1c8e-4093-b6b1-cd7e1ca38043 # SEO / Social Share Image
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d44481f2-4dce-4f77-ad3d-11d401199f72
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 38364526-f3b5-488f-b3c8-1b0483550984 # Discourage Search Indexing (noindex)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2964b74e-8b0d-4bf0-aefd-bdfc4b98e0f5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 107554af-2d3b-4f8f-b50b-8063b44e825f # Canonical URL Override
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a5ec7077-d37a-4b02-bfb2-f99856f3747f
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: 64d2df08-2f5e-4faf-87e2-e91c22ba71ae
+        userCondition: null
+    thumbFieldKey: null
+handle: aboutPage
+hasTitleField: true
+icon: null
+name: 'About Us'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,147 @@
+{% extends "_layouts/base" %}
+
+{% set photo = entry.profilePhoto.one() %}
+{% set memberPractices = entry.practiceAreas.all() %}
+{% set memberInsights = craft.entries().section('insights').relatedTo(entry).orderBy('postDate desc').limit(3).all() %}
+
+{% block headExtra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ entry.title|json_encode|raw }},
+  "jobTitle": {{ entry.professionalTitle|json_encode|raw }},
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Meridian Legal & Consulting"
+  },
+  "email": {{ (entry.memberEmail ?? '')|json_encode|raw }},
+  "url": {{ entry.url|json_encode|raw }}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="{{ siteUrl }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="{{ url('team') }}">Our Team</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ entry.title }}</li>
+      </ol>
+      <span class="eyebrow">{{ entry.officeLocation }}</span>
+      <h1 class="page-header__title">{{ entry.title }}</h1>
+      <p class="page-header__sub">{{ entry.professionalTitle }}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="split" style="align-items: start; grid-template-columns: minmax(0, 22rem) 1fr;">
+        <aside style="display: grid; gap: 1.75rem;">
+          {% if photo %}
+            <div class="team-card__media" style="border-radius: var(--radius-sm);">
+              <img
+                src="{{ photo.url }}"
+                alt="{{ photo.alt ?? entry.title }}"
+                width="{{ photo.width ?? 600 }}"
+                height="{{ photo.height ?? 800 }}"
+                fetchpriority="high"
+              >
+            </div>
+          {% endif %}
+
+          <div class="card" style="background: var(--color-ivory);">
+            <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">Direct Contact</h2>
+            <dl style="margin: 0; display: grid; gap: 0.75rem; font-size: 0.92rem;">
+              {% if entry.memberEmail %}
+                <div>
+                  <dt style="font-weight: 600; color: var(--color-navy);">Email</dt>
+                  <dd style="margin: 0;"><a href="mailto:{{ entry.memberEmail }}">{{ entry.memberEmail }}</a></dd>
+                </div>
+              {% endif %}
+              {% if entry.memberPhone %}
+                <div>
+                  <dt style="font-weight: 600; color: var(--color-navy);">Telephone</dt>
+                  <dd style="margin: 0;">{{ entry.memberPhone }}</dd>
+                </div>
+              {% endif %}
+              {% if entry.officeLocation %}
+                <div>
+                  <dt style="font-weight: 600; color: var(--color-navy);">Office</dt>
+                  <dd style="margin: 0;">{{ entry.officeLocation }}</dd>
+                </div>
+              {% endif %}
+              {% if entry.linkedInUrl %}
+                <div>
+                  <dt style="font-weight: 600; color: var(--color-navy);">Profile</dt>
+                  <dd style="margin: 0;"><a href="{{ entry.linkedInUrl }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></dd>
+                </div>
+              {% endif %}
+            </dl>
+          </div>
+        </aside>
+
+        <div>
+          {% if entry.introduction %}
+            <p class="lead" style="font-size: 1.3rem;">{{ entry.introduction }}</p>
+          {% endif %}
+
+          <div class="prose">{{ entry.bodyContent }}</div>
+
+          {% if entry.areasOfExpertise|length %}
+            <h2 style="margin-top: 2.5rem;">Areas of Expertise</h2>
+            <div class="filter-pills" style="margin-top: 1rem;">
+              {% for row in entry.areasOfExpertise %}
+                <span class="pill" style="cursor: default;">{{ row.area }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if entry.qualifications %}
+            <h2 style="margin-top: 2.5rem;">Qualifications &amp; Admissions</h2>
+            <p style="white-space: pre-line;">{{ entry.qualifications }}</p>
+          {% endif %}
+
+          {% if entry.professionalExperience %}
+            <h2 style="margin-top: 2.5rem;">Selected Experience</h2>
+            <div class="prose">{{ entry.professionalExperience }}</div>
+          {% endif %}
+
+          {% if memberPractices|length %}
+            <h2 style="margin-top: 2.5rem;">Practice Areas</h2>
+            <div class="filter-pills" style="margin-top: 1rem;">
+              {% for pa in memberPractices %}
+                <a href="{{ pa.url }}" class="pill">{{ pa.title }}</a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if memberInsights|length %}
+    <section class="section section--ivory">
+      <div class="container">
+        <h2 style="margin-bottom: 2rem;">Publications by {{ entry.title }}</h2>
+        <div class="grid grid--3">
+          {% for article in memberInsights %}
+            <article class="article-card">
+              <div class="article-card__body">
+                <div class="article-meta">
+                  <span>{{ article.postDate|date('M j, Y') }}</span>
+                  <span>{{ article.bodyContent|readingTime }} min read</span>
+                </div>
+                <h3 class="article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+                <p style="margin-bottom: 0;">{{ article.summary }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  339daa3c-9334-4de0-a402-5b99132302cf:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6444406f-4238-478f-b46b-3374d3222b42 # Section Heading
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: daeb1ad7-3dbe-47ac-97f1-30ff6844b21d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c17de9bc-4337-4d44-b62b-0e28f75ce764 # Key Metrics
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fd6ff18d-2547-4ff0-bb1b-0bd3769ad5e7
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 03c85f4d-3589-4d10-a073-a984a734dfbe
+        userCondition: null
+    thumbFieldKey: null
+handle: statsBand
+hasTitleField: false
+icon: null
+name: 'Key Statistics Band'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

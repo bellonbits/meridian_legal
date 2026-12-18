@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  8a594b38-53d0-4ec5-bd17-98510ab3b1c2:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: abb636ce-ed77-4265-ba19-8c0f69eebd0c # Link Label
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: db20b5fb-387a-4343-a815-55c74ba1b140
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3ed1b0ee-addc-4490-a074-ca401f483d10 # Link URL / Path
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 43c9f74a-278f-423f-9908-9d4cdd26a9cf
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 49ee4a16-2a38-43c4-96b9-bae46ca64673 # Open in New Tab
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e7e367b3-80fa-4397-a128-040146a59f52
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 23d5cb64-8e65-48ba-9ff3-3b5887f3855c
+        userCondition: null
+    thumbFieldKey: null
+handle: navItem
+hasTitleField: false
+icon: null
+name: 'Navigation Item'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

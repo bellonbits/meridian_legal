@@ -1,0 +1,171 @@
+{% extends "_layouts/base" %}
+
+{% set ogType = 'article' %}
+{% set heroImg = entry.featuredImage.one() %}
+{% set cat = entry.insightCategory.one() %}
+{% set author = entry.authorProfile.one() %}
+{% set relatedPractices = entry.relatedPracticeAreas.all() %}
+{% set readMins = entry.bodyContent|readingTime %}
+{% set relatedArticles = craft.entries()
+  .section('insights')
+  .id('not ' ~ entry.id)
+  .relatedTo(cat ? [cat] : relatedPractices)
+  .orderBy('postDate desc')
+  .limit(3)
+  .all() %}
+
+{% block headExtra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ entry.title|json_encode|raw }},
+  "description": {{ (entry.summary ?? '')|json_encode|raw }},
+  "datePublished": {{ entry.postDate|atom|json_encode|raw }},
+  "dateModified": {{ entry.dateUpdated|atom|json_encode|raw }},
+  {% if author %}
+  "author": {
+    "@type": "Person",
+    "name": {{ author.title|json_encode|raw }}
+  },
+  {% endif %}
+  "publisher": {
+    "@type": "Organization",
+    "name": "Meridian Legal & Consulting"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+  <article data-article-slug="{{ entry.slug }}">
+    <header class="page-header">
+      <div class="container container--narrow">
+        <ol class="breadcrumbs" aria-label="Breadcrumb">
+          <li><a href="{{ siteUrl }}">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="{{ url('insights') }}">Insights</a></li>
+          {% if cat %}
+            <li aria-hidden="true">/</li>
+            <li><a href="{{ cat.url }}">{{ cat.title }}</a></li>
+          {% endif %}
+        </ol>
+
+        <div class="article-meta" style="color: var(--color-gold); margin-bottom: 1rem;">
+          {% if cat %}<span>{{ cat.title }}</span>{% endif %}
+          <time datetime="{{ entry.postDate|atom }}">{{ entry.postDate|date('F j, Y') }}</time>
+          <span>{{ readMins }} min read</span>
+        </div>
+
+        <h1 class="page-header__title">{{ entry.title }}</h1>
+        {% if entry.summary %}
+          <p class="page-header__sub" style="margin-top: 1rem;">{{ entry.summary }}</p>
+        {% endif %}
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container container--narrow">
+        {% if heroImg %}
+          <figure style="margin: 0 0 2.5rem;">
+            <img
+              src="{{ heroImg.url }}"
+              alt="{{ heroImg.alt ?? entry.title }}"
+              width="{{ heroImg.width ?? 1200 }}"
+              height="{{ heroImg.height ?? 675 }}"
+              fetchpriority="high"
+              style="border-radius: var(--radius-sm); width: 100%;"
+            >
+          </figure>
+        {% endif %}
+
+        <div class="prose">
+          {{ entry.bodyContent }}
+        </div>
+
+        {% if relatedPractices|length %}
+          <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
+            <span class="eyebrow">Related Practice Areas</span>
+            <div class="filter-pills">
+              {% for pa in relatedPractices %}
+                <a href="{{ pa.url }}" class="pill">{{ pa.title }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        {# Social Sharing #}
+        <div style="margin-top: 2rem; padding: 1.5rem; background: var(--color-ivory); border-radius: var(--radius-sm); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <span style="font-weight: 600; color: var(--color-navy);">Share this publication</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a
+              href="https://www.linkedin.com/sharing/share-offsite/?url={{ entry.url|url_encode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+              style="min-height: 40px; padding: 0.4rem 1rem;"
+            >LinkedIn</a>
+            <a
+              href="https://x.com/intent/tweet?url={{ entry.url|url_encode }}&text={{ entry.title|url_encode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+              style="min-height: 40px; padding: 0.4rem 1rem;"
+            >X / Twitter</a>
+            <button
+              type="button"
+              class="btn btn--primary"
+              data-copy-url="{{ entry.url }}"
+              style="min-height: 40px; padding: 0.4rem 1rem;"
+            >Copy Link</button>
+          </div>
+        </div>
+
+        {# Author Bio Card #}
+        {% if author %}
+          {% set authorPhoto = author.profilePhoto.one() %}
+          <div class="card" style="margin-top: 2.5rem; flex-direction: row; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+            {% if authorPhoto %}
+              <img
+                src="{{ authorPhoto.url }}"
+                alt="{{ author.title }}"
+                width="96"
+                height="128"
+                loading="lazy"
+                style="width: 5.5rem; height: 7rem; object-fit: cover; object-position: top; border-radius: var(--radius-sm);"
+              >
+            {% endif %}
+            <div style="flex: 1 1 18rem;">
+              <span class="eyebrow" style="margin-bottom: 0.25rem;">Author</span>
+              <h2 style="font-size: 1.45rem; margin-bottom: 0.25rem;"><a href="{{ author.url }}">{{ author.title }}</a></h2>
+              <div style="font-size: 0.88rem; color: var(--color-gold-accessible); margin-bottom: 0.5rem;">{{ author.professionalTitle }}</div>
+              <p style="font-size: 0.92rem; margin-bottom: 0;">{{ author.introduction }}</p>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  </article>
+
+  {% if relatedArticles|length %}
+    <section class="section section--ivory">
+      <div class="container">
+        <h2 style="margin-bottom: 2rem;">Related Publications</h2>
+        <div class="grid grid--3">
+          {% for rel in relatedArticles %}
+            <article class="article-card">
+              <div class="article-card__body">
+                <div class="article-meta">
+                  <span>{{ rel.postDate|date('M j, Y') }}</span>
+                  <span>{{ rel.bodyContent|readingTime }} min read</span>
+                </div>
+                <h3 class="article-card__title"><a href="{{ rel.url }}">{{ rel.title }}</a></h3>
+                <p style="margin-bottom: 0;">{{ rel.summary }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

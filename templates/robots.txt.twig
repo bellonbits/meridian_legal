@@ -1,0 +1,9 @@
+{% header "Content-Type: text/plain; charset=utf-8" %}{% if craft.app.config.general.disallowRobots %}User-agent: *
+Disallow: /
+{% else %}User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cpresources/
+
+Sitemap: {{ url('sitemap.xml') }}
+{% endif %}

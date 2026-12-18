@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 2822f36c-bf31-41f5-b297-da01e0bed4ed # Insights Landing
+handle: insightsIndex
+maxAuthors: 1
+minAuthors: 1
+name: 'Insights Page'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  59322362-5248-4a4f-b290-841b5897082f: # Meridian Legal & Consulting
+    enabledByDefault: true
+    hasUrls: true
+    template: insights/index
+    uriFormat: insights
+type: single

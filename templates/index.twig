@@ -1,0 +1,224 @@
+{% extends "_layouts/base" %}
+{% import "_partials/icons" as icons %}
+
+{% set home = entry ?? craft.entries().section('home').one() %}
+{% set practices = craft.entries().section('practiceAreas').featuredOnHome(true).limit(6).all() %}
+{% set team = craft.entries().section('teamMembers').featuredOnHome(true).limit(4).all() %}
+{% set latestInsights = craft.entries().section('insights').orderBy('postDate desc').limit(3).all() %}
+
+{% block content %}
+  {# 1. Hero Section #}
+  <section class="hero">
+    <div class="hero__grid">
+      <div class="hero__content">
+        {% if home.heroEyebrow %}
+          <span class="eyebrow">{{ home.heroEyebrow }}</span>
+        {% endif %}
+        <h1 class="hero__title">{{ home.heroHeading }}</h1>
+        {% if home.heroSubheading %}
+          <p class="lead">{{ home.heroSubheading }}</p>
+        {% endif %}
+        <div class="hero__actions">
+          {% if home.heroCtaLabel %}
+            <a href="{{ home.heroCtaUrl }}" class="btn btn--gold" data-track-cta="{{ home.heroCtaLabel }}">{{ home.heroCtaLabel }}</a>
+          {% endif %}
+          <a href="{{ url('practice-areas') }}" class="btn btn--outline-light" data-track-cta="Explore Practice Areas">Explore Practice Areas</a>
+        </div>
+      </div>
+
+      {% set heroImg = home.heroImage.one() %}
+      {% if heroImg %}
+        <div class="hero__media">
+          <img
+            src="{{ heroImg.url }}"
+            alt="{{ heroImg.alt ?? heroImg.title }}"
+            width="{{ heroImg.width ?? 1600 }}"
+            height="{{ heroImg.height ?? 1000 }}"
+            fetchpriority="high"
+          >
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# 2. Introduction to the Firm #}
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Our Firm</span>
+          <h2>{{ home.sectionHeading }}</h2>
+          {% if home.introduction %}
+            <p class="lead">{{ home.introduction }}</p>
+          {% endif %}
+          <div class="prose">{{ home.bodyContent }}</div>
+          <a href="{{ url('about') }}" class="btn btn--outline" style="margin-top: 1rem;" data-track-cta="About Meridian">About Meridian</a>
+        </div>
+
+        {% set firmImg = home.featuredImage.one() %}
+        {% if firmImg %}
+          <div class="split__media">
+            <img
+              src="{{ firmImg.url }}"
+              alt="{{ firmImg.alt ?? firmImg.title }}"
+              width="{{ firmImg.width ?? 1400 }}"
+              height="{{ firmImg.height ?? 900 }}"
+              loading="lazy"
+            >
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {# 3. Featured Practice Areas #}
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Practice Areas</h2>
+          <p class="lead" style="margin-bottom: 0;">Focused legal and advisory disciplines built for cross-border complexity.</p>
+        </div>
+        <a href="{{ url('practice-areas') }}" class="btn btn--outline">All Practice Areas</a>
+      </div>
+
+      <div class="grid grid--3">
+        {% for practice in practices %}
+          <article class="card">
+            <div class="card__icon">
+              {{ icons.practiceIcon(practice.practiceIcon.value ?? 'scale') }}
+            </div>
+            <h3 class="card__title">
+              <a href="{{ practice.url }}">{{ practice.title }}</a>
+            </h3>
+            <p style="margin-bottom: 0;">{{ practice.introduction }}</p>
+            <a href="{{ practice.url }}" class="card__link">
+              Explore practice <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# 4. Why Choose Meridian #}
+  {% set pillars = home.whyChooseMeridian.all() %}
+  {% if pillars|length %}
+    <section class="section section--navy">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__copy">
+            <span class="eyebrow">The Meridian Standard</span>
+            <h2>Why Choose Meridian</h2>
+          </div>
+        </div>
+
+        <div class="grid grid--4">
+          {% for pillar in pillars %}
+            <div class="pillar">
+              {% if pillar.pillarStat %}
+                <div class="pillar__stat">{{ pillar.pillarStat }}</div>
+              {% endif %}
+              <h3 class="pillar__title">{{ pillar.pillarTitle }}</h3>
+              <p style="margin-bottom: 0;">{{ pillar.pillarDescription }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {# 5. Featured Professionals #}
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="eyebrow">Leadership</span>
+          <h2>Featured Professionals</h2>
+          <p class="lead" style="margin-bottom: 0;">Partner-led teams across London, New York, Geneva, and Singapore.</p>
+        </div>
+        <a href="{{ url('team') }}" class="btn btn--outline">Meet Our Full Team</a>
+      </div>
+
+      <div class="grid grid--4">
+        {% for member in team %}
+          {% set photo = member.profilePhoto.one() %}
+          <article class="team-card">
+            {% if photo %}
+              <div class="team-card__media">
+                <img
+                  src="{{ photo.url }}"
+                  alt="{{ photo.alt ?? member.title }}"
+                  width="{{ photo.width ?? 600 }}"
+                  height="{{ photo.height ?? 800 }}"
+                  loading="lazy"
+                >
+              </div>
+            {% endif %}
+            <div class="team-card__body">
+              <h3 class="team-card__name">
+                <a href="{{ member.url }}">{{ member.title }}</a>
+              </h3>
+              <div class="team-card__role">{{ member.professionalTitle }}</div>
+              <div class="team-card__office">{{ member.officeLocation }}</div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# 6. Latest Insights #}
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="eyebrow">Publications</span>
+          <h2>Latest Insights</h2>
+          <p class="lead" style="margin-bottom: 0;">Briefings and commentary from our international partners.</p>
+        </div>
+        <a href="{{ url('insights') }}" class="btn btn--outline">View All Insights</a>
+      </div>
+
+      <div class="grid grid--3">
+        {% for article in latestInsights %}
+          {% set img = article.featuredImage.one() %}
+          {% set cat = article.insightCategory.one() %}
+          <article class="article-card">
+            {% if img %}
+              <div class="article-card__media">
+                <img
+                  src="{{ img.url }}"
+                  alt="{{ img.alt ?? article.title }}"
+                  width="{{ img.width ?? 800 }}"
+                  height="{{ img.height ?? 450 }}"
+                  loading="lazy"
+                >
+              </div>
+            {% endif %}
+            <div class="article-card__body">
+              <div class="article-meta">
+                {% if cat %}<span>{{ cat.title }}</span>{% endif %}
+                <span>{{ article.postDate|date('M j, Y') }}</span>
+                <span>{{ article.bodyContent|readingTime }} min read</span>
+              </div>
+              <h3 class="article-card__title">
+                <a href="{{ article.url }}">{{ article.title }}</a>
+              </h3>
+              <p style="margin-bottom: 0;">{{ article.summary }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# 7. Consultation CTA #}
+  {% include '_partials/cta-band' with {
+    heading: home.ctaHeading,
+    body: home.ctaBody,
+    label: home.ctaLabel,
+    url: home.ctaUrl
+  } %}
+{% endblock %}

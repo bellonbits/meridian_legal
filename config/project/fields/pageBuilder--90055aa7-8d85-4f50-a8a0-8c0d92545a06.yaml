@@ -1,0 +1,53 @@
+columnSuffix: null
+handle: pageBuilder
+instructions: null
+name: 'Page Sections'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - b0c25df4-18a1-40a3-8d12-2049de790b70 # Rich Text Section
+    -
+      __assoc__:
+        -
+          - uid
+          - 3cf6281e-0963-4f3d-807a-0d7e3c1afc01 # Two-Column Editorial
+    -
+      __assoc__:
+        -
+          - uid
+          - ed10a9b4-92b2-4494-b6cd-cdbb46fe5cf5 # Values & Principles Grid
+    -
+      __assoc__:
+        -
+          - uid
+          - d1974851-59c0-43c9-8f62-932482835470 # Firm History Timeline
+    -
+      __assoc__:
+        -
+          - uid
+          - 693d7245-e574-436d-b714-048e42470d64 # Key Statistics Band
+    -
+      __assoc__:
+        -
+          - uid
+          - 769e84ec-1c7e-49b8-8bd8-c142cfd4ded1 # Callout Banner
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: cards
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

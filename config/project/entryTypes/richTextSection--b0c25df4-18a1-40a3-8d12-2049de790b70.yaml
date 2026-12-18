@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  477c0c15-1b23-4704-9674-e50d05048ca1:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6444406f-4238-478f-b46b-3374d3222b42 # Section Heading
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c37ab8a2-f8ae-480b-ac57-6427dbb67b16
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 06285685-9f63-420b-83e0-1bd51e27df1d # Body Content
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ff5f1f0a-2a40-4ee7-b1a3-ee5a7ed47699
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 94b2d7cc-0bcd-41de-a0d4-eb884c73fa08
+        userCondition: null
+    thumbFieldKey: null
+handle: richTextSection
+hasTitleField: false
+icon: null
+name: 'Rich Text Section'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

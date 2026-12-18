@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: f12fe093-e821-4a7f-9c75-624561dea902 # About Us
+handle: about
+maxAuthors: 1
+minAuthors: 1
+name: 'About Us'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  59322362-5248-4a4f-b290-841b5897082f: # Meridian Legal & Consulting
+    enabledByDefault: true
+    hasUrls: true
+    template: about
+    uriFormat: about
+type: single

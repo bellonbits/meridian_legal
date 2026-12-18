@@ -1,0 +1,48 @@
+fieldLayouts:
+  9227c591-7a1e-4b33-83f7-eb7818a74ec4:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6456ce24-0feb-4d41-9ec3-08157912b309 # Primary Navigation
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 77073369-e1d9-4b31-9810-b683770cc92d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: dae1f8be-b0b4-40de-9aaf-be32b3bc8cc3 # Footer Links
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1d66f82b-ab16-4ec8-a8d5-8fef538e7559
+            userCondition: null
+            warning: null
+            width: 100
+        name: Menus
+        uid: 83df725f-2282-48bc-b38a-ffd710bee038
+        userCondition: null
+    thumbFieldKey: null
+handle: navigation
+name: Navigation
+sortOrder: 2

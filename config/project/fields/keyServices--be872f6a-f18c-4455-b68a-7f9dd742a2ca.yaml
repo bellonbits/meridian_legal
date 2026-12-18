@@ -1,0 +1,49 @@
+columnSuffix: null
+handle: keyServices
+instructions: null
+name: 'Key Services'
+searchable: false
+settings:
+  addRowLabel: 'Add Service'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Service
+            -
+              - handle
+              - service
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 35%
+      -
+        - col2
+        -
+          __assoc__:
+            -
+              - heading
+              - Description
+            -
+              - handle
+              - detail
+            -
+              - type
+              - multiline
+            -
+              - width
+              - 65%
+  maxRows: null
+  minRows: null
+  staticRows: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table
+warning: null

@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  7a7fa31b-c2bb-4ec3-a41b-9754744ec84e:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ab97c462-3483-4a63-8004-1f2b0ff75343 # Pillar Title
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b055af57-9c89-47f2-b0da-3ff53b4032e2
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3c0581da-63fd-48e9-8e18-290ea64dffc5 # Pillar Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6a5f0f7e-2da1-4c4c-b107-614525ff4864
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b8a593c6-b476-4d85-97e4-755b0139a0a1 # Highlight Figure (Optional)
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4eba4a50-8eb9-4344-84c4-13042bf898d1
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 47c4fa66-c9c7-48a8-a32f-2cc42188ef99
+        userCondition: null
+    thumbFieldKey: null
+handle: pillarItem
+hasTitleField: false
+icon: null
+name: Pillar
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

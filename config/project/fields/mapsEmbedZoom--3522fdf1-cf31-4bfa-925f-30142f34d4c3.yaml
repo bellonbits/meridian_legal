@@ -1,0 +1,21 @@
+columnSuffix: null
+handle: mapsEmbedZoom
+instructions: null
+name: 'Default Map Zoom'
+searchable: false
+settings:
+  decimals: 0
+  defaultValue: 15
+  max: 20
+  min: 1
+  prefix: null
+  previewCurrency: null
+  previewFormat: decimal
+  size: null
+  step: null
+  suffix: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number
+warning: null

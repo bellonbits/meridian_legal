@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 46a15917-2d09-4f07-bc20-b9d55ea2dd98 # Insight Article
+handle: insights
+maxAuthors: 1
+minAuthors: 1
+name: Insights
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  59322362-5248-4a4f-b290-841b5897082f: # Meridian Legal & Consulting
+    enabledByDefault: true
+    hasUrls: true
+    template: insights/_entry
+    uriFormat: 'insights/{slug}'
+type: channel

@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: seoTitle
+instructions: 'Overrides the default page title for search engines (50–60 chars recommended).'
+name: 'SEO Title'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

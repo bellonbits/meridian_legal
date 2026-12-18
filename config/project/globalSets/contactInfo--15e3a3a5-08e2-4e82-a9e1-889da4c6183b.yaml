@@ -1,0 +1,105 @@
+fieldLayouts:
+  8fa5c037-120b-4527-9320-7a3a3beb681d:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4f059fe1-4e7e-4caf-a756-1004ef41062e # General Enquiries Email
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 47b62775-d76f-4c60-a0bb-4c2bf237f606
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e86f5775-af9d-46f1-83b2-4e40c1b30782 # Main Switchboard
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 30e0b2d6-e29b-403d-893e-e09bff22dc09
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 56c60316-9324-4e1b-ae43-0b85f00eba8e # LinkedIn URL
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a2baae7a-d988-4bfd-9c01-f29598d56306
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01e141e5-3646-400a-8272-dd091d9b1500 # X / Twitter URL
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 202ed2a5-cd58-42cb-8e0f-209160dfd0e4
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Primary Details'
+        uid: 0952da23-96ea-4fe6-8b70-40373b149641
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f001d5b3-e789-4e46-80ab-c3528c83ae77 # Global Offices
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 07b78e37-3115-4548-a0f8-efb8b37d9c23
+            userCondition: null
+            warning: null
+            width: 100
+        name: Offices
+        uid: 6fe65e3c-e870-423e-8635-7add38a9d89f
+        userCondition: null
+    thumbFieldKey: null
+handle: contactInfo
+name: 'Contact Information'
+sortOrder: 3

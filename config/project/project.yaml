@@ -1,0 +1,148 @@
+dateModified: 1797634586
+email:
+  fromEmail: admin@meridianlegal.example
+  fromName: 'Meridian Legal & Consulting'
+  transportType: craft\mail\transportadapters\Sendmail
+fs:
+  mediaFs:
+    hasUrls: true
+    name: 'Media Library'
+    settings:
+      path: '@webroot/uploads/media'
+    type: craft\fs\Local
+    url: '@web/uploads/media'
+meta:
+  __names__:
+    0ade3c1b-66cd-474d-a3c8-e5adcaa4663a: 'Our Team Landing' # Our Team Landing
+    0ffdd0e1-5219-44e5-aee3-9a88cca807f6: Homepage # Homepage
+    1c5bc38b-bf5e-4432-be51-6995b7d335b3: 'Featured Image' # Featured Image
+    01e141e5-3646-400a-8272-dd091d9b1500: 'X / Twitter URL' # X / Twitter URL
+    2a4002d1-bb28-42c7-8830-60fa5df3908a: Contact # Contact
+    2e0492ce-8931-4aa1-8913-9e9e5bb3c593: 'Firm Name' # Firm Name
+    3a8b85b0-a416-400b-8e1f-89c99cc91ce7: 'Profile Photograph' # Profile Photograph
+    3c0581da-63fd-48e9-8e18-290ea64dffc5: 'Pillar Description' # Pillar Description
+    3cf6281e-0963-4f3d-807a-0d7e3c1afc01: 'Two-Column Editorial' # Two-Column Editorial
+    3d3a88e4-b88e-45a4-8543-4f1523818584: 'Our Team Page' # Our Team Page
+    3e01c852-2043-4647-9b2c-d4f5c08aa752: 'Department / Practice Area' # Department / Practice Area
+    3ed1b0ee-addc-4490-a074-ca401f483d10: 'Link URL / Path' # Link URL / Path
+    4bfab0ce-c876-4689-a92d-4bd54645bfb7: 'Direct Telephone' # Direct Telephone
+    4c9fad0f-dbaa-4c6f-9fad-e8d8cd36dbe6: Author # Author
+    4c460ac0-0af6-486d-9bfd-a3ab3ad06d2a: 'Practice Area' # Practice Area
+    4ccf2013-fa96-4f3e-a92a-03299fc61050: 'Careers Page' # Careers Page
+    4d6d0c15-77ef-4d55-a3fa-4ce8f20eba6d: Introduction # Introduction
+    4d5290e6-6ad0-4c97-b00d-0e8adc450c5f: 'Team Member' # Team Member
+    4f059fe1-4e7e-4caf-a756-1004ef41062e: 'General Enquiries Email' # General Enquiries Email
+    4f66bcea-24c2-45cb-a182-ad90c0ed654d: 'SEO Title' # SEO Title
+    6cf22c3c-43f4-4cae-827a-010a53d131a8: 'Practice Areas' # Practice Areas
+    7c4acf34-0806-4212-a410-8dbe6c769146: 'Hero CTA URL' # Hero CTA URL
+    7d61cac2-7176-44a0-8378-a54a9daa32de: 'Related Practice Areas' # Related Practice Areas
+    8aa65ada-49e1-401c-8f18-3df72c5979ca: Longitude # Longitude
+    8bf7598d-3272-4f66-9788-2dd3dea3a9c9: 'Hero Image' # Hero Image
+    8c1d6668-4e77-484a-b46a-0fc477d35e05: Careers # Careers
+    8cbc8822-10f4-4180-8662-a734ffe48f48: 'Areas of Expertise' # Areas of Expertise
+    8da34eec-737a-4db2-b3f1-6b399a669589: Pillar # Pillar
+    9f0fdf7e-f70a-4d08-ad2d-a977bd4cc9b3: 'Contact Page' # Contact Page
+    9f3b7f4d-19a3-4eac-a7fa-00a5864ddbb9: 'SEO Description' # SEO Description
+    12b5002c-fc25-497b-9c76-492ca44cb6c7: 'Feature on Homepage' # Feature on Homepage
+    14a527f5-f6e2-4738-a1de-a9b5abb9c805: Navigation # Navigation
+    15e3a3a5-08e2-4e82-a9e1-889da4c6183b: 'Contact Information' # Contact Information
+    28c3d7de-1b60-4f26-88a5-b9d2b1f10f57: 'Practice Areas' # Practice Areas
+    34cb0d0c-9c44-40de-93ca-3f292927b679: 'CTA Body' # CTA Body
+    46a15917-2d09-4f07-bc20-b9d55ea2dd98: 'Insight Article' # Insight Article
+    49ee4a16-2a38-43c4-96b9-bae46ca64673: 'Open in New Tab' # Open in New Tab
+    56c60316-9324-4e1b-ae43-0b85f00eba8e: 'LinkedIn URL' # LinkedIn URL
+    69a32bcc-1984-46a2-aaaf-c1defa165605: Summary # Summary
+    87e51ee7-2ec3-4086-bc9c-565c43ba2b4c: 'Hero Subheading' # Hero Subheading
+    93b7356c-c885-4eaf-a6bc-dc23a0e0fd06: 'Primary Office' # Primary Office
+    130dd1cf-d3b7-4e52-a735-3d303c525d63: 'Employment Type' # Employment Type
+    160a711f-831d-4236-9243-a7531439150d: Latitude # Latitude
+    160e5a05-94b9-4523-9ae9-84ec153fcdbe: 'About Us' # About Us
+    252bce6d-f9a7-4e20-af8a-6d4ac3158095: 'Candidate Requirements' # Candidate Requirements
+    328de9f3-b850-454c-9aa6-ce784ba90761: 'Key Responsibilities' # Key Responsibilities
+    383e643b-1100-404d-b4a8-eee24b3ae311: 'Media Library' # Media Library
+    479fce86-9c5e-4db2-828a-41e86ef8c4c0: 'Professional Experience' # Professional Experience
+    688e5739-8500-4da9-942a-6388895dd48c: 'Firm Tagline' # Firm Tagline
+    693d7245-e574-436d-b714-048e42470d64: 'Key Statistics Band' # Key Statistics Band
+    702e1a03-5772-473d-98b0-c34b9a6dccad: 'Navigation Item' # Navigation Item
+    769e84ec-1c7e-49b8-8bd8-c142cfd4ded1: 'Callout Banner' # Callout Banner
+    2560c299-89af-4f5e-bd75-ac77a2da9b81: 'Office Location' # Office Location
+    2822f36c-bf31-41f5-b297-da01e0bed4ed: 'Insights Landing' # Insights Landing
+    3522fdf1-cf31-4bfa-925f-30142f34d4c3: 'Default Map Zoom' # Default Map Zoom
+    3822b0d7-a688-4fa6-aff9-06795fe0a736: 'Office Email' # Office Email
+    4623eb28-007c-48a7-94da-47f9dc001cb7: 'Why Choose Meridian' # Why Choose Meridian
+    6456ce24-0feb-4d41-9ec3-08157912b309: 'Primary Navigation' # Primary Navigation
+    8521da0c-8b8b-4589-9cb6-49ba57886206: 'Career Position' # Career Position
+    34995df5-9806-4923-8e48-5d0379d4be75: 'Copyright Notice' # Copyright Notice
+    64200e46-fd26-4782-8c9a-cb7e1ff11471: Items # Items
+    90055aa7-8d85-4f50-a8a0-8c0d92545a06: 'Page Sections' # Page Sections
+    107554af-2d3b-4f8f-b50b-8063b44e825f: 'Canonical URL Override' # Canonical URL Override
+    519950ac-ac1e-4663-8788-dd2146ce8b24: 'Hero Heading' # Hero Heading
+    3432518f-a339-43f4-afaa-73228c7a0477: 'Hero CTA Label' # Hero CTA Label
+    06285685-9f63-420b-83e0-1bd51e27df1d: 'Body Content' # Body Content
+    6444406f-4238-478f-b46b-3374d3222b42: 'Section Heading' # Section Heading
+    38364526-f3b5-488f-b3c8-1b0483550984: 'Discourage Search Indexing (noindex)' # Discourage Search Indexing (noindex)
+    59322362-5248-4a4f-b290-841b5897082f: 'Meridian Legal & Consulting' # Meridian Legal & Consulting
+    75757953-7c29-45e9-b9f4-6376982717d4: 'Related Professionals' # Related Professionals
+    a7c0f12a-5b06-42c1-bb16-e1f27294670a: 'Team Members' # Team Members
+    a701f370-a29d-4c20-ac6b-62d0ebb5e29c: 'Privacy & Cookie Policy' # Privacy & Cookie Policy
+    a6743e19-1661-40bf-b7b8-355748f504ae: 'CTA Button URL' # CTA Button URL
+    a4403317-3377-4520-bef7-5b97fa08113e: 'Practice Areas Page' # Practice Areas Page
+    a8839545-ca7c-466b-baca-ddfef78217c4: 'Practice Areas Landing' # Practice Areas Landing
+    ab97c462-3483-4a63-8004-1f2b0ff75343: 'Pillar Title' # Pillar Title
+    abb636ce-ed77-4265-ba19-8c0f69eebd0c: 'Link Label' # Link Label
+    b0c25df4-18a1-40a3-8d12-2049de790b70: 'Rich Text Section' # Rich Text Section
+    b040e4c7-2574-4440-9ffb-d2e30703493a: 'Email Address' # Email Address
+    b096695a-39a1-47fa-b8c3-a6186a3dbb15: 'Office Hours' # Office Hours
+    b3df7ba3-1c8e-4093-b6b1-cd7e1ca38043: 'SEO / Social Share Image' # SEO / Social Share Image
+    b6c542d4-4027-4357-a757-44313fdb53ca: Homepage # Homepage
+    b7b24a67-0a49-4b0e-9af0-1d1b5806d190: 'Qualifications & Admissions' # Qualifications & Admissions
+    b8a593c6-b476-4d85-97e4-755b0139a0a1: 'Highlight Figure (Optional)' # Highlight Figure (Optional)
+    b59bc7d2-942a-4249-8c3d-2615941f7bca: Insights # Insights
+    bde943d0-8fc7-4c65-9a73-ce622056e8ff: 'Hero Eyebrow' # Hero Eyebrow
+    be872f6a-f18c-4455-b68a-7f9dd742a2ca: 'Key Services' # Key Services
+    bf474e27-2f7b-4b68-9adc-d0d80916d8ff: Telephone # Telephone
+    bf3612eb-1ba5-4973-ba19-86d2c2b61047: 'Privacy Policy' # Privacy Policy
+    c8d3724d-9e95-491f-8919-a0d36765b9cc: 'LinkedIn Profile URL' # LinkedIn Profile URL
+    c17de9bc-4337-4d44-b62b-0e28f75ce764: 'Key Metrics' # Key Metrics
+    ca95c19f-0984-48e3-9a13-fb20270fa0df: 'CTA Button Label' # CTA Button Label
+    cb273d9a-d9a8-4b3d-812d-5d93986eec35: 'CTA Heading' # CTA Heading
+    cb7218e2-dbb8-44f6-9038-5e70e10c2697: 'Careers Landing' # Careers Landing
+    d0d68475-6ee4-4644-8029-3e1d4407724c: 'Cookie Consent Banner Copy' # Cookie Consent Banner Copy
+    d72e4ab6-e6c2-4e96-983c-3c4e5841e75f: 'Practice Icon' # Practice Icon
+    d980b1ca-62db-4a70-88b3-173d8b2b343e: 'Office Location' # Office Location
+    d1974851-59c0-43c9-8f62-932482835470: 'Firm History Timeline' # Firm History Timeline
+    dae1f8be-b0b4-40de-9aaf-be32b3bc8cc3: 'Footer Links' # Footer Links
+    e3d235d9-5a63-418c-888c-2b17c77f7a83: 'City / Office Name' # City / Office Name
+    e35d4ca8-ec8e-4cc0-958e-cd35135a5ccc: 'Meridian Legal & Consulting' # Meridian Legal & Consulting
+    e64d0bdf-f8d4-4a07-ab83-ef71021a5537: 'Site Settings' # Site Settings
+    e86f5775-af9d-46f1-83b2-4e40c1b30782: 'Main Switchboard' # Main Switchboard
+    e781b5bd-998f-4069-a786-4ac92cc4faf6: 'Street Address' # Street Address
+    e1087c4a-c38a-4ed4-aa33-afcbfd2f3f3f: Categories # Categories
+    ec979257-3db6-448f-b4fa-e844f3566cfb: 'Professional Title' # Professional Title
+    ed10a9b4-92b2-4494-b6cd-cdbb46fe5cf5: 'Values & Principles Grid' # Values & Principles Grid
+    f001d5b3-e789-4e46-80ab-c3528c83ae77: 'Global Offices' # Global Offices
+    f12fe093-e821-4a7f-9c75-624561dea902: 'About Us' # About Us
+    f74a3a65-4f17-4f8b-a4b1-c8757a1f9f56: 'Insight Categories' # Insight Categories
+    f92e21c4-f29b-4677-9c78-2ef7c5e7fcf8: 'Insights Page' # Insights Page
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
+  element-api:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+system:
+  edition: solo
+  live: true
+  name: 'Meridian Legal & Consulting'
+  schemaVersion: 5.12.0.2
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

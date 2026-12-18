@@ -1,0 +1,50 @@
+defaultPlacement: end
+fieldLayouts:
+  744430e4-b74d-4ccd-9eef-63850a78c8a3:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\TitleField
+            uid: 958198bf-305f-4cac-9883-c9204414c854
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 037b5dc3-0021-41a6-9fd6-84a98914624e
+        userCondition: null
+    thumbFieldKey: null
+handle: insightCategories
+name: 'Insight Categories'
+siteSettings:
+  59322362-5248-4a4f-b290-841b5897082f: # Meridian Legal & Consulting
+    hasUrls: true
+    template: insights/_category
+    uriFormat: 'insights/category/{slug}'
+structure:
+  maxLevels: null
+  uid: fa2ec320-7cb8-4f23-ba42-1a9177d3cf44

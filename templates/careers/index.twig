@@ -1,0 +1,58 @@
+{% extends "_layouts/base" %}
+
+{% set positions = craft.entries().section('careers').all() %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container">
+      <ol class="breadcrumbs" aria-label="Breadcrumb">
+        <li><a href="{{ siteUrl }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Careers</li>
+      </ol>
+      {% if entry.heroEyebrow %}<span class="eyebrow">{{ entry.heroEyebrow }}</span>{% endif %}
+      <h1 class="page-header__title">{{ entry.heroHeading ?: entry.title }}</h1>
+      {% if entry.heroSubheading %}
+        <p class="page-header__sub">{{ entry.heroSubheading }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container container--narrow">
+      {% if entry.introduction %}
+        <p class="lead">{{ entry.introduction }}</p>
+      {% endif %}
+      <div class="prose">{{ entry.bodyContent }}</div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__copy">
+          <span class="eyebrow">Open Mandates</span>
+          <h2>Available Positions</h2>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        {% for job in positions %}
+          {% set dept = job.department.one() %}
+          <article class="card">
+            <div class="article-meta">
+              {% if dept %}<span>{{ dept.title }}</span>{% endif %}
+              <span>{{ job.jobLocation }}</span>
+              <span>{{ job.employmentType.label ?? job.employmentType }}</span>
+            </div>
+            <h3 class="card__title"><a href="{{ job.url }}">{{ job.title }}</a></h3>
+            <p>{{ job.summary }}</p>
+            <a href="{{ job.url }}" class="card__link">
+              View role &amp; apply <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

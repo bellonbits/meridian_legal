@@ -1,0 +1,64 @@
+columnSuffix: null
+handle: practiceIcon
+instructions: null
+name: 'Practice Icon'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'Scales of Justice'
+        -
+          - value
+          - scale
+        -
+          - default
+          - true
+    -
+      __assoc__:
+        -
+          - label
+          - 'Shield / IP'
+        -
+          - value
+          - shield
+    -
+      __assoc__:
+        -
+          - label
+          - 'Briefcase / Corporate'
+        -
+          - value
+          - briefcase
+    -
+      __assoc__:
+        -
+          - label
+          - 'Gavel / Disputes'
+        -
+          - value
+          - gavel
+    -
+      __assoc__:
+        -
+          - label
+          - 'Compass / Advisory'
+        -
+          - value
+          - compass
+    -
+      __assoc__:
+        -
+          - label
+          - 'Architecture / Real Estate'
+        -
+          - value
+          - building
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

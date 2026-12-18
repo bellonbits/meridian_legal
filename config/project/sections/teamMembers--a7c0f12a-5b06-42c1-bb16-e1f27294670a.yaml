@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 4d5290e6-6ad0-4c97-b00d-0e8adc450c5f # Team Member
+handle: teamMembers
+maxAuthors: 1
+minAuthors: 1
+name: 'Team Members'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  59322362-5248-4a4f-b290-841b5897082f: # Meridian Legal & Consulting
+    enabledByDefault: true
+    hasUrls: true
+    template: team/_entry
+    uriFormat: 'team/{slug}'
+type: channel

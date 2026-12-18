@@ -1,0 +1,80 @@
+{% extends "_layouts/cp" %}
+
+{% set title = "Client & Career Enquiries"|t('app') %}
+
+{% set selectedSubnavItem = 'enquiries' %}
+
+{% block content %}
+    <div class="toolbar flex" style="margin-bottom: 16px; gap: 12px; align-items: center; justify-content: space-between;">
+        <div class="btngroup">
+            <a href="{{ cpUrl('meridian/enquiries', { status: 'all', type: activeType }) }}" class="btn {{ activeStatus == 'all' ? 'active' : '' }}">All ({{ counts.all }})</a>
+            <a href="{{ cpUrl('meridian/enquiries', { status: 'new', type: activeType }) }}" class="btn {{ activeStatus == 'new' ? 'active' : '' }}">New ({{ counts.new }})</a>
+            <a href="{{ cpUrl('meridian/enquiries', { status: 'reviewed', type: activeType }) }}" class="btn {{ activeStatus == 'reviewed' ? 'active' : '' }}">Reviewed ({{ counts.reviewed }})</a>
+            <a href="{{ cpUrl('meridian/enquiries', { status: 'archived', type: activeType }) }}" class="btn {{ activeStatus == 'archived' ? 'active' : '' }}">Archived ({{ counts.archived }})</a>
+        </div>
+        <div class="btngroup">
+            <a href="{{ cpUrl('meridian/enquiries', { status: activeStatus, type: 'all' }) }}" class="btn {{ activeType == 'all' ? 'active' : '' }}">All Types</a>
+            <a href="{{ cpUrl('meridian/enquiries', { status: activeStatus, type: 'consultation' }) }}" class="btn {{ activeType == 'consultation' ? 'active' : '' }}">Consultations</a>
+            <a href="{{ cpUrl('meridian/enquiries', { status: activeStatus, type: 'contact' }) }}" class="btn {{ activeType == 'contact' ? 'active' : '' }}">Contact</a>
+            <a href="{{ cpUrl('meridian/enquiries', { status: activeStatus, type: 'career' }) }}" class="btn {{ activeType == 'career' ? 'active' : '' }}">Careers</a>
+        </div>
+    </div>
+
+    {% if enquiries|length %}
+        <div class="tableview">
+            <table class="data fullwidth">
+                <thead>
+                    <tr>
+                        <th scope="col">Type</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Context</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Received</th>
+                        <th scope="col" class="thin">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in enquiries %}
+                        <tr>
+                            <td>
+                                <span class="status {{ item.enquiryType == 'consultation' ? 'on' : (item.enquiryType == 'career' ? 'pending' : 'live') }}"></span>
+                                {{ item.enquiryType|capitalize }}
+                            </td>
+                            <td>
+                                <a href="{{ cpUrl('meridian/enquiries/' ~ item.id) }}"><strong>{{ item.fullName }}</strong></a>
+                                {% if item.company %}
+                                    <div class="light small">{{ item.company }}</div>
+                                {% endif %}
+                            </td>
+                            <td><a href="mailto:{{ item.email }}">{{ item.email }}</a></td>
+                            <td>
+                                {% if item.practiceArea %}
+                                    <div>{{ item.practiceArea }}</div>
+                                {% elseif item.positionTitle %}
+                                    <div>{{ item.positionTitle }}</div>
+                                {% elseif item.subject %}
+                                    <div>{{ item.subject }}</div>
+                                {% else %}
+                                    <span class="light">—</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="status {{ item.status == 'new' ? 'live' : (item.status == 'reviewed' ? 'pending' : 'off') }}"></span>
+                                {{ item.status|capitalize }}
+                            </td>
+                            <td>{{ item.dateCreated|date('Y-m-d H:i') }}</td>
+                            <td class="thin">
+                                <a href="{{ cpUrl('meridian/enquiries/' ~ item.id) }}" class="btn small">View</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="zilch">
+            <p>No enquiries match the selected filter.</p>
+        </div>
+    {% endif %}
+{% endblock %}

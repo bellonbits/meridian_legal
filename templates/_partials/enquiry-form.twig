@@ -1,0 +1,225 @@
+{% set formType = enquiryType ?? 'contact' %}
+{% set flashSuccess = craft.app.session.getFlash('enquirySuccess') %}
+{% set flashErrors = craft.app.session.getFlash('enquiryErrors') ?? {} %}
+{% set old = craft.app.session.getFlash('enquiryOld') ?? {} %}
+{% set isThisFormOld = (old.enquiryType ?? '') == formType %}
+{% set practiceList = craft.entries().section('practiceAreas').all() %}
+{% set officeList = contactInfo.offices.all() %}
+{% set uidPrefix = formId ?? ('form-' ~ formType) %}
+
+<form
+  method="post"
+  action="{{ actionUrl('meridian/enquiry/submit') }}"
+  data-meridian-form
+  novalidate
+>
+  {{ csrfInput() }}
+  {{ actionInput('meridian/enquiry/submit') }}
+  {{ redirectInput(craft.app.request.absoluteUrl) }}
+  <input type="hidden" name="enquiryType" value="{{ formType }}">
+  <input type="hidden" name="_formRenderedAt" value="{{ formRenderTimestamp() }}">
+
+  {# Accessible Honeypot #}
+  <div class="visually-hidden" aria-hidden="true">
+    <label for="{{ uidPrefix }}-website">Leave this field blank</label>
+    <input type="text" id="{{ uidPrefix }}-website" name="website_url" tabindex="-1" autocomplete="off">
+  </div>
+
+  <div
+    data-form-status
+    role="status"
+    aria-live="polite"
+    tabindex="-1"
+    {% if flashSuccess and isThisFormOld %}class="alert alert--success"{% elseif flashSuccess and formType == 'contact' %}class="alert alert--success"{% else %}hidden{% endif %}
+  >
+    {% if flashSuccess %}{{ flashSuccess }}{% endif %}
+  </div>
+
+  {% if flashErrors.general is defined %}
+    <div class="alert alert--error" role="alert">{{ flashErrors.general }}</div>
+  {% endif %}
+
+  <div class="form-grid">
+    <div class="form-grid form-grid--2">
+      <div class="form-group">
+        <label for="{{ uidPrefix }}-name">Full Name <span aria-hidden="true">*</span></label>
+        <input
+          class="form-control"
+          type="text"
+          id="{{ uidPrefix }}-name"
+          name="fullName"
+          required
+          minlength="2"
+          maxlength="120"
+          autocomplete="name"
+          value="{{ isThisFormOld ? (old.fullName ?? '') : '' }}"
+          {% if isThisFormOld and flashErrors.fullName is defined %}aria-invalid="true"{% endif %}
+        >
+        <span class="field-error" aria-live="polite">{{ isThisFormOld ? (flashErrors.fullName ?? '') : '' }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ uidPrefix }}-email">Email Address <span aria-hidden="true">*</span></label>
+        <input
+          class="form-control"
+          type="email"
+          id="{{ uidPrefix }}-email"
+          name="email"
+          required
+          maxlength="180"
+          autocomplete="email"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          value="{{ isThisFormOld ? (old.email ?? '') : '' }}"
+          {% if isThisFormOld and flashErrors.email is defined %}aria-invalid="true"{% endif %}
+        >
+        <span class="field-error" aria-live="polite">{{ isThisFormOld ? (flashErrors.email ?? '') : '' }}</span>
+      </div>
+    </div>
+
+    <div class="form-grid form-grid--2">
+      <div class="form-group">
+        <label for="{{ uidPrefix }}-phone">Telephone</label>
+        <input
+          class="form-control"
+          type="tel"
+          id="{{ uidPrefix }}-phone"
+          name="phone"
+          maxlength="40"
+          autocomplete="tel"
+          value="{{ isThisFormOld ? (old.phone ?? '') : '' }}"
+        >
+        <span class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ uidPrefix }}-company">{{ formType == 'career' ? 'Current Firm / Organisation' : 'Organisation / Company' }}</label>
+        <input
+          class="form-control"
+          type="text"
+          id="{{ uidPrefix }}-company"
+          name="company"
+          maxlength="160"
+          autocomplete="organization"
+          value="{{ isThisFormOld ? (old.company ?? '') : '' }}"
+        >
+        <span class="field-error" aria-live="polite"></span>
+      </div>
+    </div>
+
+    {% if formType == 'consultation' %}
+      <div class="form-grid form-grid--2">
+        <div class="form-group">
+          <label for="{{ uidPrefix }}-practice">Practice Area <span aria-hidden="true">*</span></label>
+          <select
+            class="form-control"
+            id="{{ uidPrefix }}-practice"
+            name="practiceArea"
+            required
+            {% if isThisFormOld and flashErrors.practiceArea is defined %}aria-invalid="true"{% endif %}
+          >
+            <option value="">Select a practice area…</option>
+            {% for pa in practiceList %}
+              <option value="{{ pa.title }}" {{ (isThisFormOld and (old.practiceArea ?? '') == pa.title) ? 'selected' : '' }}>{{ pa.title }}</option>
+            {% endfor %}
+          </select>
+          <span class="field-error" aria-live="polite">{{ isThisFormOld ? (flashErrors.practiceArea ?? '') : '' }}</span>
+        </div>
+
+        <div class="form-group">
+          <label for="{{ uidPrefix }}-office">Preferred Office</label>
+          <select class="form-control" id="{{ uidPrefix }}-office" name="preferredOffice">
+            <option value="">Any / Virtual</option>
+            {% for office in officeList %}
+              <option value="{{ office.officeCity }}" {{ (isThisFormOld and (old.preferredOffice ?? '') == office.officeCity) ? 'selected' : '' }}>{{ office.officeCity }}</option>
+            {% endfor %}
+          </select>
+          <span class="field-error" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ uidPrefix }}-date">Preferred Consultation Date</label>
+        <input
+          class="form-control"
+          type="date"
+          id="{{ uidPrefix }}-date"
+          name="preferredDate"
+          value="{{ isThisFormOld ? (old.preferredDate ?? '') : '' }}"
+        >
+        <span class="field-error" aria-live="polite"></span>
+      </div>
+    {% elseif formType == 'career' %}
+      <input type="hidden" name="positionTitle" value="{{ positionTitle ?? '' }}">
+      <div class="form-group">
+        <label for="{{ uidPrefix }}-office">Preferred Office</label>
+        <select class="form-control" id="{{ uidPrefix }}-office" name="preferredOffice">
+          {% for office in officeList %}
+            <option value="{{ office.officeCity }}">{{ office.officeCity }}</option>
+          {% endfor %}
+        </select>
+        <span class="field-error" aria-live="polite"></span>
+      </div>
+    {% else %}
+      <div class="form-group">
+        <label for="{{ uidPrefix }}-subject">Subject</label>
+        <input
+          class="form-control"
+          type="text"
+          id="{{ uidPrefix }}-subject"
+          name="subject"
+          maxlength="200"
+          value="{{ isThisFormOld ? (old.subject ?? '') : '' }}"
+        >
+        <span class="field-error" aria-live="polite"></span>
+      </div>
+    {% endif %}
+
+    <div class="form-group">
+      <label for="{{ uidPrefix }}-message">
+        {{ formType == 'career' ? 'Cover Note & Qualifications Summary' : 'How Can We Assist?' }} <span aria-hidden="true">*</span>
+      </label>
+      <textarea
+        class="form-control"
+        id="{{ uidPrefix }}-message"
+        name="message"
+        required
+        minlength="10"
+        maxlength="5000"
+        {% if isThisFormOld and flashErrors.message is defined %}aria-invalid="true"{% endif %}
+      >{{ isThisFormOld ? (old.message ?? '') : '' }}</textarea>
+      <span class="field-error" aria-live="polite">{{ isThisFormOld ? (flashErrors.message ?? '') : '' }}</span>
+    </div>
+
+    <div class="checkbox-row">
+      <input
+        type="checkbox"
+        id="{{ uidPrefix }}-consent"
+        name="consentAccepted"
+        value="1"
+        required
+        {% if isThisFormOld and flashErrors.consentAccepted is defined %}aria-invalid="true"{% endif %}
+      >
+      <div>
+        <label for="{{ uidPrefix }}-consent" style="font-weight: 500; cursor: pointer;">
+          I agree to the processing of my enquiry in accordance with Meridian’s
+          <a href="{{ url('privacy-policy') }}">Privacy &amp; Cookie Policy</a>. <span aria-hidden="true">*</span>
+        </label>
+        <span class="field-error" style="display: block;" aria-live="polite">{{ isThisFormOld ? (flashErrors.consentAccepted ?? '') : '' }}</span>
+      </div>
+    </div>
+
+    <div>
+      <button type="submit" class="btn btn--primary">
+        {% if formType == 'consultation' %}
+          Request Confidential Consultation
+        {% elseif formType == 'career' %}
+          Submit Application Enquiry
+        {% else %}
+          Send Message
+        {% endif %}
+      </button>
+    </div>
+  </div>
+</form>

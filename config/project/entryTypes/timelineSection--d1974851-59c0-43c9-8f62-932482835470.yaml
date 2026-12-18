@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  730f5256-011a-440a-84b4-2661503ce90a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6444406f-4238-478f-b46b-3374d3222b42 # Section Heading
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 818133fc-48a4-4dcf-a4d9-f17543630b2c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 64200e46-fd26-4782-8c9a-cb7e1ff11471 # Items
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: cff4c11d-be28-4c24-846a-6cfedd09b0f2
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: fe7f3d8e-df70-4cbf-852f-b75795cb4f87
+        userCondition: null
+    thumbFieldKey: null
+handle: timelineSection
+hasTitleField: false
+icon: null
+name: 'Firm History Timeline'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

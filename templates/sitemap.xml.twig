@@ -1,0 +1,21 @@
+{% header "Content-Type: application/xml; charset=utf-8" %}<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% set entries = craft.entries().uri(':notempty:').all() %}
+  {% for item in entries %}
+    {% if not (item.seoNoIndex ?? false) %}
+      <url>
+        <loc>{{ item.url }}</loc>
+        <lastmod>{{ item.dateUpdated|atom }}</lastmod>
+        <changefreq>{{ item.section.handle == 'insights' ? 'weekly' : 'monthly' }}</changefreq>
+        <priority>{{ item.section.handle == 'home' ? '1.0' : '0.8' }}</priority>
+      </url>
+    {% endif %}
+  {% endfor %}
+  {% for cat in craft.categories().group('insightCategories').all() %}
+    <url>
+      <loc>{{ cat.url }}</loc>
+      <changefreq>weekly</changefreq>
+      <priority>0.6</priority>
+    </url>
+  {% endfor %}
+</urlset>

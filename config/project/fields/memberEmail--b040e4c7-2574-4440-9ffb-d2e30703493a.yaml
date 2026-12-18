@@ -1,0 +1,12 @@
+columnSuffix: null
+handle: memberEmail
+instructions: null
+name: 'Email Address'
+searchable: false
+settings:
+  placeholder: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Email
+warning: null
