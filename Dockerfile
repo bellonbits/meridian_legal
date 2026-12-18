@@ -27,4 +27,6 @@ COPY . .
 RUN mkdir -p storage web/cpresources web/uploads/media \
     && chown -R www-data:www-data storage web/cpresources web/uploads
 
-EXPOSE 80
+EXPOSE 8080
+
+CMD ["sh", "-c", "PORT=${PORT:-8080}; sed -i \"s/Listen 80/Listen ${PORT}/\" /etc/apache2/ports.conf; sed -i \"s/:80/:${PORT}/\" /etc/apache2/sites-available/*.conf; mkdir -p /tmp/craft-storage/runtime /tmp/craft-storage/logs && chown -R www-data:www-data /tmp/craft-storage; exec apache2-foreground"]
