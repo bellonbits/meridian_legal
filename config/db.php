@@ -15,10 +15,11 @@ $dsnUrl = App::env('DATABASE_URL') ?: App::env('POSTGRES_URL') ?: App::env('POST
 
 if ($dsnUrl) {
     $parts = parse_url($dsnUrl);
-    return [
+    $port = (string) ($parts['port'] ?? 5432);
+    $config = [
         'driver' => 'pgsql',
         'server' => $parts['host'] ?? '127.0.0.1',
-        'port' => (string) ($parts['port'] ?? 5432),
+        'port' => $port,
         'database' => isset($parts['path']) ? ltrim($parts['path'], '/') : 'meridian_legal',
         'user' => isset($parts['user']) ? rawurldecode($parts['user']) : 'postgres',
         'password' => isset($parts['pass']) ? rawurldecode($parts['pass']) : '',
@@ -26,6 +27,14 @@ if ($dsnUrl) {
         'tablePrefix' => App::env('CRAFT_DB_TABLE_PREFIX') ?: '',
         'charset' => 'utf8',
     ];
+
+    if ($port === '6543') {
+        $config['attributes'] = [
+            PDO::ATTR_EMULATE_PREPARES => true,
+        ];
+    }
+
+    return $config;
 }
 
 return [
