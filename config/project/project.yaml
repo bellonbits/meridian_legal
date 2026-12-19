@@ -10,7 +10,7 @@ fs:
     settings:
       path: '@webroot/uploads/media'
     type: craft\fs\Local
-    url: '@web/uploads/media'
+    url: /uploads/media
 meta:
   __names__:
     0ade3c1b-66cd-474d-a3c8-e5adcaa4663a: 'Our Team Landing' # Our Team Landing
