@@ -8,7 +8,6 @@ modules/
 templates/
 config/
 web/cpresources/
-web/uploads/
 web/index.php
 web/.htaccess
 Dockerfile

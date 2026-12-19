@@ -8,6 +8,7 @@ use craft\events\RegisterTemplateRootsEvent;
 use craft\events\RegisterUrlRulesEvent;
 use craft\web\twig\variables\Cp;
 use craft\events\RegisterCpNavItemsEvent;
+use craft\web\Response;
 use craft\web\UrlManager;
 use craft\web\View;
 use modules\meridian\twig\MeridianTwigExtension;
@@ -32,6 +33,32 @@ class Module extends BaseModule
             $this->controllerNamespace = 'modules\\meridian\\console\\controllers';
         } else {
             $this->controllerNamespace = 'modules\\meridian\\controllers';
+
+            // Cache public GET pages at Vercel's edge (skipping CP, actions, and CSRF form routes)
+            Event::on(
+                Response::class,
+                Response::EVENT_BEFORE_SEND,
+                function (Event $event) {
+                    /** @var Response $response */
+                    $response = $event->sender;
+                    $request = Craft::$app->getRequest();
+                    if (
+                        $response->statusCode !== 200 ||
+                        !$request->getIsGet() ||
+                        !$request->getIsSiteRequest() ||
+                        Craft::$app->getUser()->getIdentity() !== null
+                    ) {
+                        return;
+                    }
+                    $path = trim($request->getPathInfo(), '/');
+                    if (str_starts_with($path, 'contact') || str_starts_with($path, 'careers')) {
+                        return;
+                    }
+                    if (!$response->getHeaders()->has('Cache-Control')) {
+                        $response->getHeaders()->set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+                    }
+                }
+            );
         }
 
         // Register Twig extension
