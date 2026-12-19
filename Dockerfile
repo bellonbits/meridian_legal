@@ -24,9 +24,9 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 COPY . .
-RUN mkdir -p storage web/cpresources web/uploads/media \
+RUN mkdir -p storage/logs storage/runtime web/cpresources web/uploads/media \
     && chown -R www-data:www-data storage web/cpresources web/uploads
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "PORT=${PORT:-8080}; sed -i \"s/Listen 80/Listen ${PORT}/\" /etc/apache2/ports.conf; sed -i \"s/:80/:${PORT}/\" /etc/apache2/sites-available/*.conf; mkdir -p /tmp/craft-storage/runtime /tmp/craft-storage/logs && chown -R www-data:www-data /tmp/craft-storage; exec apache2-foreground"]
+CMD ["sh", "-c", "PORT=${PORT:-8080}; sed -i -E \"s/^Listen [0-9]+/Listen ${PORT}/\" /etc/apache2/ports.conf; sed -i -E \"s/:[0-9]+>/:${PORT}>/\" /etc/apache2/sites-available/*.conf; mkdir -p /tmp/craft-storage/runtime /tmp/craft-storage/logs && chown -R www-data:www-data /tmp/craft-storage; exec apache2-foreground"]
