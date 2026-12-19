@@ -7,3 +7,5 @@
 !/storage/.gitignore
 /web/cpresources/*
 .DS_Store
+.vercel
+.env*

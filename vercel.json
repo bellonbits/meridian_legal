@@ -34,7 +34,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "http://143.198.30.249/$1"
+      "destination": "http://143.198.30.249:8091/$1"
     }
   ]
 }

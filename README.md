@@ -102,7 +102,7 @@ A production-quality corporate website for **Meridian Legal & Consulting**, buil
 
 ## Split Deployment: Vercel Frontend + DigitalOcean Backend
 
-This repository is configured to serve static frontend assets (`web/assets/*`) from Vercel's edge CDN via `vercel.json` while proxying all dynamic Craft CMS pages, API endpoints, forms, and Control Panel routes to the Craft CMS backend hosted on DigitalOcean (`http://143.198.30.249/`).
+This repository is configured to serve static frontend assets (`web/assets/*`) from Vercel's edge CDN via `vercel.json` while proxying all dynamic Craft CMS pages, API endpoints, forms, and Control Panel routes to the Craft CMS backend hosted on DigitalOcean (`http://143.198.30.249:8091/`).
 
 ### 1. Backend Setup on DigitalOcean (`143.198.30.249`)
 
@@ -130,14 +130,14 @@ This repository is configured to serve static frontend assets (`web/assets/*`) f
    ```
    > **Note**: [config/app.web.php](config/app.web.php) enables `request.trustedHosts` when `CRAFT_ENVIRONMENT=production` so Craft CMS respects `X-Forwarded-Proto` and `X-Forwarded-Host` from Vercel.
 
-3. **Build and run the Docker container on port 80**:
+3. **Build and run the Docker container on port 8091**:
    ```bash
    docker build -t meridian-backend .
    docker run -d \
      --name meridian-backend \
      --restart unless-stopped \
-     -p 80:80 \
-     -e PORT=80 \
+     -p 8091:8091 \
+     -e PORT=8091 \
      --env-file .env \
      meridian-backend
    ```
@@ -150,12 +150,12 @@ This repository is configured to serve static frontend assets (`web/assets/*`) f
 
 5. **Verify the backend responds**:
    ```bash
-   curl -I http://143.198.30.249/
+   curl -I http://143.198.30.249:8091/
    ```
 
 ### 2. Frontend Deployment on Vercel
 
-1. Ensure [vercel.json](vercel.json) points to `http://143.198.30.249/$1`.
+1. Ensure [vercel.json](vercel.json) points to `http://143.198.30.249:8091/$1`.
 2. Deploy from your local machine:
    ```bash
    vercel --prod
