@@ -100,24 +100,67 @@ A production-quality corporate website for **Meridian Legal & Consulting**, buil
 
 ---
 
-## Deploying to Vercel
+## Split Deployment: Vercel Frontend + DigitalOcean Backend
 
-This repository includes `vercel.json` (using `vercel-php@0.7.3`) and `api/index.php` (routing Craft runtime storage to `/tmp/craft-storage` on Vercel's read-only filesystem).
+This repository is configured to serve static frontend assets (`web/assets/*`) from Vercel's edge CDN via `vercel.json` while proxying all dynamic Craft CMS pages, API endpoints, forms, and Control Panel routes to the Craft CMS backend hosted on DigitalOcean (`http://143.198.30.249/`).
 
-1. **Provision an external PostgreSQL database** (e.g., Neon, Supabase, or Vercel Postgres) and run migrations locally or from CI against it:
+### 1. Backend Setup on DigitalOcean (`143.198.30.249`)
+
+1. **SSH into the DigitalOcean Droplet and clone/pull the repository**:
    ```bash
-   php craft install/craft
-   php craft plugin/install ckeditor
-   php craft plugin/install element-api
-   php craft migrate/up --interactive=0
+   ssh root@143.198.30.249
+   git clone https://github.com/bellonbits/meridian_legal.git /opt/meridian
+   cd /opt/meridian
    ```
-2. **Import the GitHub repository in Vercel** and configure these Environment Variables:
-   - `CRAFT_ENVIRONMENT=production`
-   - `CRAFT_DEV_MODE=false`
-   - `CRAFT_ALLOW_ADMIN_CHANGES=false`
-   - `CRAFT_DISALLOW_ROBOTS=false`
-   - `CRAFT_APP_ID` & `CRAFT_SECURITY_KEY`
-   - `CRAFT_DB_DRIVER=pgsql`, `CRAFT_DB_SERVER`, `CRAFT_DB_PORT=5432`, `CRAFT_DB_DATABASE`, `CRAFT_DB_USER`, `CRAFT_DB_PASSWORD`
-   - `PRIMARY_SITE_URL=https://your-domain.vercel.app`
-   - Optional: `GA4_MEASUREMENT_ID`, `GTM_CONTAINER_ID`, `GOOGLE_MAPS_API_KEY`
-3. **Note on Stateful Craft Features**: Vercel's filesystem is ephemeral/read-only outside `/tmp`, so for production Control Panel media uploads and background queue workers, pair Vercel with an S3/R2 Asset Volume or deploy the included `Dockerfile` on Railway, Render, or Fly.io.
+2. **Create `.env` on the server** with production settings:
+   ```env
+   CRAFT_ENVIRONMENT=production
+   CRAFT_DEV_MODE=false
+   CRAFT_ALLOW_ADMIN_CHANGES=false
+   CRAFT_DISALLOW_ROBOTS=false
+
+   CRAFT_APP_ID=<your-app-id>
+   CRAFT_SECURITY_KEY=<your-security-key>
+
+   DATABASE_URL=<your-postgresql-connection-string>
+   CRAFT_DB_SCHEMA=public
+   CRAFT_DB_TABLE_PREFIX=
+
+   PRIMARY_SITE_URL=https://<your-vercel-domain>
+   ```
+   > **Note**: [config/app.web.php](config/app.web.php) enables `request.trustedHosts` when `CRAFT_ENVIRONMENT=production` so Craft CMS respects `X-Forwarded-Proto` and `X-Forwarded-Host` from Vercel.
+
+3. **Build and run the Docker container on port 80**:
+   ```bash
+   docker build -t meridian-backend .
+   docker run -d \
+     --name meridian-backend \
+     --restart unless-stopped \
+     -p 80:80 \
+     -e PORT=80 \
+     --env-file .env \
+     meridian-backend
+   ```
+4. **Run Craft migrations and clear caches inside the container**:
+   ```bash
+   docker exec -it meridian-backend php craft up --interactive=0
+   docker exec -it meridian-backend php craft clear-caches/all
+   ```
+   *(If this is a fresh database, run `php craft install/craft`, `php craft plugin/install ckeditor`, `php craft plugin/install element-api`, and `php craft migrate/up --interactive=0` first.)*
+
+5. **Verify the backend responds**:
+   ```bash
+   curl -I http://143.198.30.249/
+   ```
+
+### 2. Frontend Deployment on Vercel
+
+1. Ensure [vercel.json](vercel.json) points to `http://143.198.30.249/$1`.
+2. Deploy from your local machine:
+   ```bash
+   vercel --prod
+   ```
+3. Copy the resulting `https://...vercel.app` URL into `PRIMARY_SITE_URL` in your DigitalOcean `.env`, then restart the container:
+   ```bash
+   docker restart meridian-backend
+   ```

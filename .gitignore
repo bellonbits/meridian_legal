@@ -1,5 +1,7 @@
 /.env
 /.idea
+/.vercel
+/dist
 /vendor/
 /storage/*
 !/storage/.gitignore
