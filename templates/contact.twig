@@ -93,10 +93,9 @@
       <div class="container">
         <span class="eyebrow">Location</span>
         <h2 style="margin-bottom: 1.5rem;">{{ primaryOffice.officeCity }}</h2>
-        {% set mapSrc = mapsKey
-          ? 'https://www.google.com/maps/embed/v1/place?key=' ~ (mapsKey|url_encode) ~ '&q=' ~ primaryOffice.latitude ~ ',' ~ primaryOffice.longitude ~ '&zoom=' ~ zoom
-          : 'https://maps.google.com/maps?q=' ~ primaryOffice.latitude ~ ',' ~ primaryOffice.longitude ~ '&z=' ~ zoom ~ '&output=embed'
-        %}
+        {% set lat = primaryOffice.latitude + 0 %}
+        {% set lon = primaryOffice.longitude + 0 %}
+        {% set mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox=' ~ (lon - 0.008) ~ '%2C' ~ (lat - 0.005) ~ '%2C' ~ (lon + 0.008) ~ '%2C' ~ (lat + 0.005) ~ '&layer=mapnik&marker=' ~ lat ~ '%2C' ~ lon %}
         <div style="border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; height: 24rem;">
           <iframe
             title="Map showing {{ primaryOffice.officeCity }}"
