@@ -54,8 +54,14 @@ class Module extends BaseModule
                     if (str_starts_with($path, 'contact') || str_starts_with($path, 'careers')) {
                         return;
                     }
-                    if (!$response->getHeaders()->has('Cache-Control')) {
-                        $response->getHeaders()->set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+                    $response->getHeaders()->set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+                    $response->getHeaders()->remove('Pragma');
+                    $response->getHeaders()->remove('Expires');
+                    $response->getHeaders()->remove('Set-Cookie');
+                    if (function_exists('header_remove')) {
+                        @header_remove('Set-Cookie');
+                        @header_remove('Pragma');
+                        @header_remove('Expires');
                     }
                 }
             );
