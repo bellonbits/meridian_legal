@@ -1,6 +1,6 @@
 dateModified: 1797634586
 email:
-  fromEmail: admin@meridianlegal.example
+  fromEmail: admin@meridianlegal.com
   fromName: 'Meridian Legal & Consulting'
   transportType: craft\mail\transportadapters\Sendmail
 fs:

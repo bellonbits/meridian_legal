@@ -57,7 +57,7 @@
     "name": {{ firmName|json_encode|raw }},
     "url": {{ siteUrl|json_encode|raw }},
     "description": {{ (siteSettings.firmTagline ?? metaDescription)|json_encode|raw }},
-    "email": {{ (contactInfo.primaryEmail ?? 'enquiries@meridianlegal.example')|json_encode|raw }},
+    "email": {{ (contactInfo.primaryEmail ?? 'enquiries@meridianlegal.com')|json_encode|raw }},
     "telephone": {{ (contactInfo.primaryPhone ?? '+44 20 7946 0100')|json_encode|raw }}
   }
   </script>
